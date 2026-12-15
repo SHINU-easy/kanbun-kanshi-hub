@@ -174,7 +174,7 @@ footer{padding:8px 16px 28px;text-align:center;color:var(--mute);font-size:.8rem
 /* 白文のピンイン・声母・韻母（オン・オフ） */
 .cc .hl{display:none;font-size:.46em;line-height:1.3;letter-spacing:0;font-family:ui-monospace,Menlo,Consolas,"Noto Sans",sans-serif;color:var(--acc2);min-height:1.3em;white-space:nowrap}
 .cc .hc{line-height:1.25}
-#b-h.show-py .py1,#b-h.show-sh .sh1,#b-h.show-yn .yn1,#b-z.show-sh .sh1,#b-z.show-yn .yn1{display:block}#b-z .ttlz .py1{display:block}
+#b-h.show-ft .ft1{display:block;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",serif;color:#7c3aed}#b-h.show-ft .ft1.same{color:var(--mute)}#b-h.show-py .py1,#b-h.show-sh .sh1,#b-h.show-yn .yn1,#b-z.show-sh .sh1,#b-z.show-yn .yn1{display:block}#b-z .ttlz .py1{display:block}
 .cc .sh1{color:var(--kae)}.cc .yn1{color:var(--acc)}
 #b-h .pn{vertical-align:top;line-height:1.25}
 .hpopt{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:8px;vertical-align:middle}.hpopt .chk{padding:2px 10px;font-size:.8rem}
@@ -316,7 +316,7 @@ mark.pm{background:#fde68a;color:#2a2622;padding:0 3px;border-radius:4px;font-we
 .ppos.pj{color:var(--p)}.ppos.pz{color:var(--z)}.ppos.pe{color:var(--good)}
 .pqc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;background:var(--card)}
 .pqs{margin-bottom:4px}.pqf{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--seg)}.pqf.good{border-left:4px solid var(--good)}.pqf.bad{border-left:4px solid var(--bad)}
-</style>
+.kosei{margin-top:14px;padding-top:6px;border-top:1px dashed currentColor}.kosei h4{margin:6px 0}</style>
 </head>
 <body>
 <header class="noprint"><h1>🌸 中学漢文・漢詩 クロスリンガル・ハブ</h1></header>
@@ -383,7 +383,7 @@ mark.pm{background:#fde68a;color:#2a2622;padding:0 3px;border-radius:4px;font-we
   <label class="small">速さ<select id="rd-rate"><option value="0.7">ゆっくり</option><option value="1">ふつう</option><option value="1.25">はやい</option></select></label></div>
  <p class="small muted">読んでいる箇所に色がつきます。書き下しは歴史的仮名遣いを現代の発音に直して読みます（曰はく→「いわく」）。</p>
  <div class="blk" id="b-h"><span class="lbl">白文</span><button class="spk" id="rd-haku" aria-label="白文を普通話で朗読">🔊</button>
-  <span class="hpopt noprint"><label class="chk"><input type="checkbox" id="hp-py">ピンイン（声調つき）</label><label class="chk"><input type="checkbox" id="hp-sh">子音（声母）</label><label class="chk"><input type="checkbox" id="hp-yn">母音（韻母）</label></span>
+  <span class="hpopt noprint"><label class="chk"><input type="checkbox" id="hp-py">ピンイン（声調つき）</label><label class="chk"><input type="checkbox" id="hp-sh">子音（声母）</label><label class="chk"><input type="checkbox" id="hp-yn">母音（韻母）</label><label class="chk" id="hp-ft-l"><input type="checkbox" id="hp-ft">繁体字（漢詩）</label></span>
   <div class="kb" id="t-h"></div></div>
  <div class="blk" id="b-k"><span class="lbl">訓読文</span><div class="kb" id="t-k"></div></div>
  <div class="blk" id="b-s"><span class="lbl">書き下し文（歴史的仮名遣い）</span><button class="spk" id="rd-kaki" aria-label="書き下し文を現代の発音で朗読">🔊</button><div class="kb sm" id="t-s"></div></div>
@@ -403,7 +403,7 @@ mark.pm{background:#fde68a;color:#2a2622;padding:0 3px;border-radius:4px;font-we
 
 <section class="card noprint" id="pz-panel" aria-label="平仄と押韻">
  <h2>🎵 平仄（ひょうそく）と押韻</h2><div class="ttl" id="ttl-z"></div>
- <p class="small muted">○青＝平声（現代の第1・2声）／●赤＝仄声（第3・4声）／△＝平にも仄にも読む字。「入」は入声字（唐代の詰まる音。現代語では第1〜4声に混ざっているため、現代の声調だけでは判定できません）。橙の「韻」は句末の押韻字。タップで発音。</p>
+ <p class="small muted">○青＝平声（現代の第1・2声）／●赤＝仄声（第3・4声）／△＝平にも仄にも読む字。「入」は入声字（唐代の詰まる音。現代語では第1〜4声に混ざっているため、現代の声調だけでは判定できません）。入声字は、音読みを歴史的仮名遣いで書くと「フ・ツ・チ・ク・キ」で終わります（例：十 ジフ・入 ニフ・月 ゲツ・八 ハチ・白 ハク・石 セキ）。「不（フ）」のような例外もあります。橙の「韻」は句末の押韻字。タップで発音。</p>
  <div class="row noprint"><label class="chk"><input type="checkbox" id="syn-p">国文法（訓読）の句型・句法（漢詩の決まり）を表示</label></div>
  <div id="pingze"></div>
 </section>
@@ -895,8 +895,8 @@ const UW = {
       { w: '敲字佳', sent: '第2文', parts: [{ t: '敲字', r: '主' }, { t: '佳', r: '述' }], gloss: '「敲」の字がよい。' }]
   },
   rongo: {
-    jk: [{ w: '時習', t: 'c', g: '時に習ふ' }, { w: '君子', t: 'c', st: 'c3', g: '君の子' }, { w: '遠方', t: 'c', st: 'c1', g: '遠き方' }, { w: '有朋', t: 'b', g: '朋有り' }, { w: '不知', t: 'c', st: 'c4', g: '知らず' }, { w: '不慍', t: 'c', st: 'c4', g: '慍みず' }],
-    svo: [{ w: '有朋', sent: '第2文', parts: [{ t: '有', r: '述' }, { t: '朋', r: '目' }], gloss: '友だちがいる。' },
+    jk: [{ w: '時習', t: 'c', g: '時に習ふ' }, { w: '君子', t: 'c', st: 'c3', g: '君の子' }, { w: '遠方', t: 'c', st: 'c1', g: '遠き方' }, { w: '不知', t: 'c', st: 'c4', g: '知らず' }, { w: '不慍', t: 'c', st: 'c4', g: '慍みず' }],
+    svo: [{ w: '有朋自遠方来', sent: '第2文', parts: [{ t: '有', r: '述' }, { t: '朋自遠方来', r: '目' }], gloss: '友が遠くから来ることが有る。' },
       { w: '人不知', sent: '第3文', parts: [{ t: '人', r: '主' }, { t: '不知', r: '述' }], gloss: '人が（自分を）知ってくれない。' }]
   },
   shungyou: {
@@ -1002,6 +1002,7 @@ const CJ = {
   rongo: [
     [0, '学びて', 'まなぶ', 'yodan', '連用形', '「て」に続く'],
     [0, '説ばしからず', 'よろこばし', 'shiku', '未然形', '「しから」（補助活用）は未然形。「ず」（打消）に続く'],
+    [1, '来たる', 'きたる', 'yodan', '連体形', '「有り」に続く（「来たること」の意味で、体言のように働く）'],
     [1, '有り', 'あり', 'rahen', '終止形', '文を言い切る'],
     [1, '楽しからず', 'たのし', 'shiku', '未然形', '「しから」（補助活用）は未然形。「ず」に続く'],
     [2, '知らずして', 'しらず', 'zu', '連用形', '「ず」の連用形は「ず」。「して」に続く'],
@@ -1227,8 +1228,8 @@ UNITS.push({
  { t:'子|し 曰|い>はく 、 「 学|まな>びて 而~ 時|とき>に 習|なら>ふ^レ 之|これ>を 、 不>ず^二=ず 亦|また 説|よろこ>ばしから^一 乎>や=や 。',
    kaki:'子曰はく、「学びて時に之を習ふ、亦説ばしからずや。', yaku:'先生がおっしゃった。「学んだことを折に触れて復習する。なんと喜ばしいことではないか。',
    zh:'孔子说：“学了又按时温习，不是很愉快吗？', py:'Kǒngzǐ shuō: “Xué le yòu ànshí wēnxí, bú shì hěn yúkuài ma?' },
- { t:'有|あ>り^レ 朋|とも 、 自>より^二=より 遠|ゑん 方|ぽう^一 来|き>たる 、 不>ず^二=ず 亦|また 楽|たの>しから^一 乎>や=や 。',
-   kaki:'朋有り、遠方より来たる、亦楽しからずや。', yaku:'友達が遠くから訪ねて来る。なんと楽しいことではないか。',
+ { t:'有|あ>り^下 朋|とも 自>より^二=より 遠|ゑん 方|ぽう^一 来|き>たる^上 、 不>ず^二=ず 亦|また 楽|たの>しから^一 乎>や=や 。',
+   kaki:'朋遠方より来たる有り、亦楽しからずや。', yaku:'友達が遠くから訪ねて来ることがある。なんと楽しいことではないか。',
    zh:'有朋友从远方来，不是很快乐吗？', py:'Yǒu péngyou cóng yuǎnfāng lái, bú shì hěn kuàilè ma?' },
  { t:'人|ひと 不>ずして^レ=ずして 知|し>ら 而~ 不>ず^レ=ず 慍|うら>み 、 不>ず^二=ず 亦|また 君|くん 子|し>なら^一 乎>や=や 」>と 。',
    kaki:'人知らずして慍みず、亦君子ならずや」と。', yaku:'人が自分を認めてくれなくても腹を立てない。なんと君子らしいことではないか。」と。',
@@ -1242,8 +1243,9 @@ UNITS.push({
   {k:'習',zh:'复习',py:'fùxí',n:'「習」は復習・練習。「学习 xuéxí」「复习 fùxí」に残る。'},
   {k:'慍',zh:'生气',py:'shēngqì',n:'「うらむ・怒る」。現代語の「愠 yùn」は書面語。'}
  ],
- tn:['書き下し「朋有り、遠方より来たる」は福山市中学校の教材PDF、「学びて時に之を習ふ…亦説ばしからずや」は同PDFと加藤徹氏の資料で確認。','「而」は「学びて」「知らずして」のように接続の「て／して」に吸収されます。'],
+ tn:['第2文は、光村図書『国語3』をもとにした岐阜県総合教育センターの学習プリントに合わせて「朋遠方より来たる有り」と読みます（2026-12-11に変更）。「有」が「朋自遠方来（友が遠方から来る）」全体を受け、最後に返って読みます。「朋有り、遠方より来たる」と読む資料もあります（福山市立東中学校の教材PDF）。','「学びて時に之を習ふ…亦説ばしからずや」は福山市の教材PDFと加藤徹氏の資料で確認。光村図書の教科書では「これ」「また」と仮名で書く箇所があります（岐阜県の学習プリントによる）。','「而」は「学びて」「知らずして」のように接続の「て／して」に吸収されます。'],
  src:[
+  {t:'岐阜県総合教育センター 学習プリント「学びて時にこれを習ふ―『論語』から」（光村図書『国語3』準拠）',u:'https://www.gifu-net.ed.jp/ggec/wp-content/uploads/sites/4/2020/05/r2-5-9-1kokugo.pdf',q:'朋遠方より来たるあり、また楽しからずや。'},
   {t:'福山市立東中学校「学びて時に之を習ふ」',u:'https://www.edu.city.fukuyama.hiroshima.jp/chu-higashi/tayori/closed/ja/ja-kanbun2.pdf',q:'子曰く、「学びて時にこれを習ふ。亦説ばしからずや。朋有り、遠方より来たる。亦楽しからずや。」'},
   {t:'加藤徹 資料（明治大学）',u:'https://www.isc.meiji.ac.jp/~katotoru/20160210.docx',q:'人知らずして慍みず（うらみず）、また君子ならずや。'}
  ]
@@ -1253,12 +1255,12 @@ UNITS.push({
 UNITS.push({
  id:'shungyou', grade:2, group:'中学第2学年（漢詩）', title:'春暁', book:'孟浩然（盛唐）', author:'孟浩然', kind:'poem', form:'五言絶句', ver:'A',
  intro:'春の朝の心地よい寝坊。官吏になれなかった詩人の、のどかな目覚め。',
- rhyme:[0,1,3], rhymeNote:'暁 xiǎo［韻母 iao］／鳥 niǎo［iao］／少 shǎo［ao］（韻母の主要部 -ao で響き合います）',
+ rhyme:[0,1,3], yunmu:['上声 十七篠','上声 十七篠','上声 十七篠'], rhymeNote:'暁 xiǎo［韻母 iao］／鳥 niǎo［iao］／少 shǎo［ao］（韻母の主要部 -ao で響き合います）',
  sent:[
- { t:'春|しゆん 眠|みん 不>ず^二=ず 覚|おぼ>え^一レ 暁|あかつき>を 、', kaki:'春眠暁を覚えず、', yaku:'春の眠りは心地よく、夜が明けたのにも気づかない。', zh:'春眠不觉晓，', py:'Chūn mián bù jué xiǎo,', pz:'chūn:p mián:p bù:z* jué:z* xiǎo:z' },
- { t:'処|しよ 処|しよ 聞|き>く^二 啼|てい 鳥|てう>を^一 、', kaki:'処処啼鳥を聞く、', yaku:'あちこちで鳥の鳴く声が聞こえる。', zh:'处处闻啼鸟，', py:'Chù chù wén tí niǎo,', pz:'chù:z chù:z wén:p tí:p niǎo:z' },
- { t:'夜|や 来|らい 風|ふう 雨|う>の 声|こゑ 、', kaki:'夜来風雨の声、', yaku:'昨夜は風雨の音がしていた。', zh:'夜来风雨声，', py:'Yè lái fēng yǔ shēng,', pz:'yè:z lái:p fēng:p yǔ:z shēng:p' },
- { t:'花|はな 落|お>つること 知|し>んぬ 多|た 少|せう>ぞ 。', kaki:'花落つること知んぬ多少ぞ。', yaku:'花はどれほど散ったことだろう。', zh:'花落知多少。', py:'Huā luò zhī duōshǎo.', pz:'huā:p luò:z* zhī:p duō:p shǎo:z' }
+ { t:'春|しゆん 眠|みん 不>ず^二=ず 覚|おぼ>え^一レ 暁|あかつき>を 、', kaki:'春眠暁を覚えず、', yaku:'春の眠りは心地よく、夜が明けたのにも気づかない。', zh:'春眠不觉晓，', zt:'春眠不覺曉', py:'Chūn mián bù jué xiǎo,', pz:'chūn:p mián:p bù:z* jué:z* xiǎo:z' },
+ { t:'処|しよ 処|しよ 聞|き>く^二 啼|てい 鳥|てう>を^一 、', kaki:'処処啼鳥を聞く、', yaku:'あちこちで鳥の鳴く声が聞こえる。', zh:'处处闻啼鸟，', zt:'處處聞啼鳥', py:'Chù chù wén tí niǎo,', pz:'chù:z chù:z wén:p tí:p niǎo:z' },
+ { t:'夜|や 来|らい 風|ふう 雨|う>の 声|こゑ 、', kaki:'夜来風雨の声、', yaku:'昨夜は風雨の音がしていた。', zh:'夜来风雨声，', zt:'夜來風雨聲', py:'Yè lái fēng yǔ shēng,', pz:'yè:z lái:p fēng:p yǔ:z shēng:p' },
+ { t:'花|はな 落|お>つること 知|し>んぬ 多|た 少|せう>ぞ 。', kaki:'花落つること知んぬ多少ぞ。', yaku:'花はどれほど散ったことだろう。', zh:'花落知多少。', zt:'花落知多少', py:'Huā luò zhī duōshǎo.', pz:'huā:p luò:z* zhī:p duō:p shǎo:z' }
  ],
  gukin:[
   {k:'眠',zh:'睡',py:'shuì',n:'現代の日常語は「睡覚 shuìjiào」。「眠 mián」は「冬眠 dōngmián」「睡眠 shuìmián」に残る。'},
@@ -1277,12 +1279,12 @@ UNITS.push({
 UNITS.push({
  id:'zekku', grade:2, group:'中学第2学年（漢詩）', title:'絶句', book:'杜甫（盛唐）', author:'杜甫', kind:'poem', form:'五言絶句', ver:'A',
  intro:'色鮮やかな春の景色の中で、故郷に帰れない悲しみを詠む。',
- rhyme:[1,3], rhymeNote:'燃（然）rán［an］／年 nián［ian］（鼻音の韻尾 -n をもつ an・ian で押韻）',
+ rhyme:[1,3], yunmu:['下平声 一先','下平声 一先'], rhymeNote:'燃（然）rán［an］／年 nián［ian］（鼻音の韻尾 -n をもつ an・ian で押韻）',
  sent:[
- { t:'江|かう 碧|へき>にして 鳥|とり 逾|いよいよ 白|しろ>く 、', kaki:'江碧にして鳥逾白く、', yaku:'川の水は深い青で、鳥の白さがいっそう際立つ。', zh:'江碧鸟逾白，', py:'Jiāng bì niǎo yú bái,', pz:'jiāng:p bì:z* niǎo:z yú:p bái:z*' },
- { t:'山|やま 青|あを>くして 花|はな 欲|ほつ>す^レ 然|も>えんと 。', kaki:'山青くして花然えんと欲す。', yaku:'山は青々として、花は燃え出しそうに赤い。', zh:'山青花欲燃。', py:'Shān qīng huā yù rán.', pz:'shān:p qīng:p huā:p yù:z* rán:p' },
- { t:'今|こん 春|しゆん 看|みすみ>す 又|また 過|す>ぐ 、', kaki:'今春看す又過ぐ、', yaku:'今年の春も、見ている間にまた過ぎてゆく。', zh:'今春看又过，', py:'Jīn chūn kàn yòu guò,', pz:'jīn:p chūn:p kàn:a yòu:z guò:a' },
- { t:'何|いづ>れの 日|ひ>か 是|こ>れ 帰|き 年|ねん>ならん 。', kaki:'何れの日か是れ帰年ならん。', yaku:'いつになったら故郷へ帰れる年が来るのだろう。', zh:'何日是归年？', py:'Hé rì shì guī nián?', pz:'hé:p rì:z* shì:z guī:p nián:p' }
+ { t:'江|かう 碧|へき>にして 鳥|とり 逾|いよいよ 白|しろ>く 、', kaki:'江碧にして鳥逾白く、', yaku:'川の水は深い青で、鳥の白さがいっそう際立つ。', zh:'江碧鸟逾白，', zt:'江碧鳥逾白', py:'Jiāng bì niǎo yú bái,', pz:'jiāng:p bì:z* niǎo:z yú:p bái:z*' },
+ { t:'山|やま 青|あを>くして 花|はな 欲|ほつ>す^レ 然|も>えんと 。', kaki:'山青くして花然えんと欲す。', yaku:'山は青々として、花は燃え出しそうに赤い。', zh:'山青花欲燃。', zt:'山青花欲然', py:'Shān qīng huā yù rán.', pz:'shān:p qīng:p huā:p yù:z* rán:p' },
+ { t:'今|こん 春|しゆん 看|みすみ>す 又|また 過|す>ぐ 、', kaki:'今春看す又過ぐ、', yaku:'今年の春も、見ている間にまた過ぎてゆく。', zh:'今春看又过，', zt:'今春看又過', py:'Jīn chūn kàn yòu guò,', pz:'jīn:p chūn:p kàn:a yòu:z guò:a' },
+ { t:'何|いづ>れの 日|ひ>か 是|こ>れ 帰|き 年|ねん>ならん 。', kaki:'何れの日か是れ帰年ならん。', yaku:'いつになったら故郷へ帰れる年が来るのだろう。', zh:'何日是归年？', zt:'何日是歸年', py:'Hé rì shì guī nián?', pz:'hé:p rì:z* shì:z guī:p nián:p' }
  ],
  gukin:[
   {k:'碧',zh:'碧',py:'bì',n:'深い青緑。現代語でも「碧绿 bìlǜ」「碧空 bìkōng」。'},
@@ -1300,12 +1302,12 @@ UNITS.push({
 UNITS.push({
  id:'kakkourou', grade:2, group:'中学第2学年（漢詩）', title:'黄鶴楼にて孟浩然の広陵に之くを送る', book:'李白（盛唐）', author:'李白', kind:'poem', form:'七言絶句', ver:'A',
  intro:'親友を見送る李白。帆が見えなくなっても、ただ長江を見つめ続ける。',
- rhyme:[0,1,3], rhymeNote:'楼 lóu［ou］／州 zhōu［ou］／流 liú［iou］（-ou／-iou で響き合う。liú は iou の o が省略されて iu と書きます）',
+ rhyme:[0,1,3], yunmu:['下平声 十一尤','下平声 十一尤','下平声 十一尤'], rhymeNote:'楼 lóu［ou］／州 zhōu［ou］／流 liú［iou］（-ou／-iou で響き合う。liú は iou の o が省略されて iu と書きます）',
  sent:[
- { t:'故|こ 人|じん 西|にし>のかた 辞|じ>し^二 黄|くわう 鶴|かく 楼|ろう>を^一 、', kaki:'故人西のかた黄鶴楼を辞し、', yaku:'古くからの友人は、西の黄鶴楼に別れを告げ、', zh:'故人西辞黄鹤楼，', py:'Gù rén xī cí Huáng Hè Lóu,', pz:'gù:z rén:p xī:p cí:p huáng:p hè:z* lóu:p' },
- { t:'煙|えん 花|くわ 三|さん 月|ぐわつ 下|くだ>る^二 揚|やう 州|しう>に^一 。', kaki:'煙花三月揚州に下る。', yaku:'花がすみの春三月、揚州へと下っていく。', zh:'烟花三月下扬州。', py:'Yān huā sān yuè xià Yángzhōu.', pz:'yān:p huā:p sān:p yuè:z* xià:z yáng:p zhōu:p' },
- { t:'孤|こ 帆|はん>の 遠|ゑん 影|えい 碧|へき 空|くう>に 尽|つ>き 、', kaki:'孤帆の遠影碧空に尽き、', yaku:'一つだけの帆の遠ざかる影は、青い空に消えてゆき、', zh:'孤帆远影碧空尽，', py:'Gū fān yuǎn yǐng bì kōng jìn,', pz:'gū:p fān:p yuǎn:z yǐng:z bì:z* kōng:p jìn:z' },
- { t:'唯|た>だ 見|み>る 長|ちやう 江|かう>の 天|てん 際|さい>に 流|なが>るるを 。', kaki:'唯だ見る長江の天際に流るるを。', yaku:'ただ長江が天の果てへ流れてゆくのが見えるだけだ。', zh:'唯见长江天际流。', py:'Wéi jiàn Chángjiāng tiānjì liú.', pz:'wéi:p jiàn:z cháng:p jiāng:p tiān:p jì:z liú:p' }
+ { t:'故|こ 人|じん 西|にし>のかた 辞|じ>し^二 黄|くわう 鶴|かく 楼|ろう>を^一 、', kaki:'故人西のかた黄鶴楼を辞し、', yaku:'古くからの友人は、西の黄鶴楼に別れを告げ、', zh:'故人西辞黄鹤楼，', zt:'故人西辭黃鶴樓', py:'Gù rén xī cí Huáng Hè Lóu,', pz:'gù:z rén:p xī:p cí:p huáng:p hè:z* lóu:p' },
+ { t:'煙|えん 花|くわ 三|さん 月|ぐわつ 下|くだ>る^二 揚|やう 州|しう>に^一 。', kaki:'煙花三月揚州に下る。', yaku:'花がすみの春三月、揚州へと下っていく。', zh:'烟花三月下扬州。', zt:'煙花三月下揚州', py:'Yān huā sān yuè xià Yángzhōu.', pz:'yān:p huā:p sān:p yuè:z* xià:z yáng:p zhōu:p' },
+ { t:'孤|こ 帆|はん>の 遠|ゑん 影|えい 碧|へき 空|くう>に 尽|つ>き 、', kaki:'孤帆の遠影碧空に尽き、', yaku:'一つだけの帆の遠ざかる影は、青い空に消えてゆき、', zh:'孤帆远影碧空尽，', zt:'孤帆遠影碧空盡', py:'Gū fān yuǎn yǐng bì kōng jìn,', pz:'gū:p fān:p yuǎn:z yǐng:z bì:z* kōng:p jìn:z' },
+ { t:'唯|た>だ 見|み>る 長|ちやう 江|かう>の 天|てん 際|さい>に 流|なが>るるを 。', kaki:'唯だ見る長江の天際に流るるを。', yaku:'ただ長江が天の果てへ流れてゆくのが見えるだけだ。', zh:'唯见长江天际流。', zt:'唯見長江天際流', py:'Wéi jiàn Chángjiāng tiānjì liú.', pz:'wéi:p jiàn:z cháng:p jiāng:p tiān:p jì:z liú:p' }
  ],
  gukin:[
   {k:'故人',zh:'故人',py:'gùrén',n:'古文・日本語では「旧友」。現代中国語では「亡くなった人」の意味で使うことが多く、旧友は「老朋友 lǎopéngyou」。要注意の古今異義語です。'},
@@ -1325,16 +1327,16 @@ UNITS.push({
 UNITS.push({
  id:'shunbou', grade:3, group:'中学第3学年（律詩・思想）', title:'春望', book:'杜甫（盛唐）', author:'杜甫', kind:'poem', form:'五言律詩', ver:'A',
  intro:'安史の乱で荒れた長安に、変わらず春が来る。国と家族を思う悲しみ。',
- rhyme:[1,3,5,7], rhymeNote:'深 shēn［en］／心 xīn［in］／金 jīn［in］／簪 zān［an］（現代語ではいずれも鼻音 -n で終わる近い響き。唐代の中古音では同じ侵韻で、語尾が -m の完全な押韻でした）',
+ rhyme:[1,3,5,7], yunmu:['下平声 十二侵','下平声 十二侵','下平声 十二侵','下平声 十二侵'], rhymeNote:'深 shēn［en］／心 xīn［in］／金 jīn［in］／簪 zān［an］（現代語ではいずれも鼻音 -n で終わる近い響き。唐代の中古音では同じ侵韻で、語尾が -m の完全な押韻でした）',
  sent:[
- { t:'国|くに 破|やぶ>れて 山|さん 河|が 在|あ>り 、', kaki:'国破れて山河在り、', yaku:'国都は破壊されたが、山や河は昔のままである。', zh:'国破山河在，', py:'Guó pò shānhé zài,', pz:'guó:z* pò:z shān:p hé:p zài:z' },
- { t:'城|しろ 春|はる>にして 草|さう 木|もく 深|ふか>し 。', kaki:'城春にして草木深し。', yaku:'都に春が来て、草木が深く茂っている。', zh:'城春草木深。', py:'Chéng chūn cǎomù shēn.', pz:'chéng:p chūn:p cǎo:z mù:z* shēn:p' },
- { t:'感|かん>じては^二 時|とき>に^一 花|はな>にも 濺|そそ>ぎ^二 涙|なみだ>を^一 、', kaki:'時に感じては花にも涙を濺ぎ、', yaku:'時勢を思うと、花を見ても涙がこぼれ、', zh:'感时花溅泪，', py:'Gǎnshí huā jiàn lèi,', pz:'gǎn:z shí:p huā:p jiàn:z lèi:z' },
- { t:'恨|うら>んでは^二 別|わか>れを^一 鳥|とり>にも 驚|おどろ>かす^二 心|こころ>を^一 。', kaki:'別れを恨んでは鳥にも心を驚かす。', yaku:'家族との別れを恨めば、鳥の声にも心が驚く。', zh:'恨别鸟惊心。', py:'Hèn bié niǎo jīng xīn.', pz:'hèn:z bié:z* niǎo:z jīng:p xīn:p' },
- { t:'烽|ほう 火|くわ 連|つら>なり^二 三|さん 月|ぐわつ>に^一 、', kaki:'烽火三月に連なり、', yaku:'戦いののろしは三か月も続き、', zh:'烽火连三月，', py:'Fēnghuǒ lián sān yuè,', pz:'fēng:p huǒ:z lián:p sān:p yuè:z*' },
- { t:'家|か 書|しよ 抵|あ>る^二 万|ばん 金|きん>に^一 。', kaki:'家書万金に抵る。', yaku:'家族からの手紙は万金にも値する。', zh:'家书抵万金。', py:'Jiāshū dǐ wàn jīn.', pz:'jiā:p shū:p dǐ:z wàn:z jīn:p' },
- { t:'白|はく 頭|とう 掻|か>けば 更|さら>に 短|みじか>く 、', kaki:'白頭掻けば更に短く、', yaku:'白髪頭をかけば、ますます薄くなり、', zh:'白头搔更短，', py:'Báitóu sāo gèng duǎn,', pz:'bái:z* tóu:p sāo:p gèng:z duǎn:z' },
- { t:'渾|す>べて 欲|ほつ>す^三 不>ざらんと^二=ざらんと 勝|た>へ^一レ 簪|しん>に 。', kaki:'渾べて簪に勝へざらんと欲す。', yaku:'まったくかんざしも挿せないほどになってしまった。', zh:'浑欲不胜簪。', py:'Hún yù bù shèng zān.', pz:'hún:p yù:z* bù:z* shēng:p zān:p' }
+ { t:'国|くに 破|やぶ>れて 山|さん 河|が 在|あ>り 、', kaki:'国破れて山河在り、', yaku:'国都は破壊されたが、山や河は昔のままである。', zh:'国破山河在，', zt:'國破山河在', py:'Guó pò shānhé zài,', pz:'guó:z* pò:z shān:p hé:p zài:z' },
+ { t:'城|しろ 春|はる>にして 草|さう 木|もく 深|ふか>し 。', kaki:'城春にして草木深し。', yaku:'都に春が来て、草木が深く茂っている。', zh:'城春草木深。', zt:'城春草木深', py:'Chéng chūn cǎomù shēn.', pz:'chéng:p chūn:p cǎo:z mù:z* shēn:p' },
+ { t:'感|かん>じては^二 時|とき>に^一 花|はな>にも 濺|そそ>ぎ^二 涙|なみだ>を^一 、', kaki:'時に感じては花にも涙を濺ぎ、', yaku:'時勢を思うと、花を見ても涙がこぼれ、', zh:'感时花溅泪，', zt:'感時花濺淚', py:'Gǎnshí huā jiàn lèi,', pz:'gǎn:z shí:p huā:p jiàn:z lèi:z' },
+ { t:'恨|うら>んでは^二 別|わか>れを^一 鳥|とり>にも 驚|おどろ>かす^二 心|こころ>を^一 。', kaki:'別れを恨んでは鳥にも心を驚かす。', yaku:'家族との別れを恨めば、鳥の声にも心が驚く。', zh:'恨别鸟惊心。', zt:'恨別鳥驚心', py:'Hèn bié niǎo jīng xīn.', pz:'hèn:z bié:z* niǎo:z jīng:p xīn:p' },
+ { t:'烽|ほう 火|くわ 連|つら>なり^二 三|さん 月|ぐわつ>に^一 、', kaki:'烽火三月に連なり、', yaku:'戦いののろしは三か月も続き、', zh:'烽火连三月，', zt:'烽火連三月', py:'Fēnghuǒ lián sān yuè,', pz:'fēng:p huǒ:z lián:p sān:p yuè:z*' },
+ { t:'家|か 書|しよ 抵|あ>る^二 万|ばん 金|きん>に^一 。', kaki:'家書万金に抵る。', yaku:'家族からの手紙は万金にも値する。', zh:'家书抵万金。', zt:'家書抵萬金', py:'Jiāshū dǐ wàn jīn.', pz:'jiā:p shū:p dǐ:z wàn:z jīn:p' },
+ { t:'白|はく 頭|とう 掻|か>けば 更|さら>に 短|みじか>く 、', kaki:'白頭掻けば更に短く、', yaku:'白髪頭をかけば、ますます薄くなり、', zh:'白头搔更短，', zt:'白頭搔更短', py:'Báitóu sāo gèng duǎn,', pz:'bái:z* tóu:p sāo:p gèng:z duǎn:z' },
+ { t:'渾|す>べて 欲|ほつ>す^三 不>ざらんと^二=ざらんと 勝|た>へ^一レ 簪|しん>に 。', kaki:'渾べて簪に勝へざらんと欲す。', yaku:'まったくかんざしも挿せないほどになってしまった。', zh:'浑欲不胜簪。', zt:'渾欲不勝簪', py:'Hún yù bú shèng zān.', pz:'hún:p yù:z* bù:z* shèng:p zān:p' }
  ],
  gukin:[
   {k:'国',zh:'国／国都',py:'guó',n:'ここは「国家」説と「国都（長安）」説があります。授業では教科書の立場に合わせてください。'},
@@ -1345,7 +1347,7 @@ UNITS.push({
   {k:'家书',zh:'家书',py:'jiāshū',n:'家族からの手紙。現代語でも通じる語。'},
   {k:'白头',zh:'白头',py:'báitóu',n:'白髪頭。「白头偕老 báitóu xiélǎo（夫婦が共に老いる）」の成語でも使う。'}
  ],
- tn:['書き下しは教科書系解説（kyoukasyo）と広島県教育委員会資料で確認：「国破れて山河在り／城春にして草木深し／時に感じては花にも涙を濺ぎ／別れを恨んでは鳥にも心を驚かす／烽火三月に連なり／家書万金に抵る／白頭掻けば更に短く／渾べて簪に勝へざらんと欲す」。','三・四句は「花が涙を濺ぐ／花にも涙を濺ぐ」など解釈が分かれる箇所です。','八句の「勝」は、詩の平仄上は平声（shēng）に読む字です。現代では shèng と読む人が多いので注意。'],
+ tn:['書き下しは教科書系解説（kyoukasyo）と広島県教育委員会資料で確認：「国破れて山河在り／城春にして草木深し／時に感じては花にも涙を濺ぎ／別れを恨んでは鳥にも心を驚かす／烽火三月に連なり／家書万金に抵る／白頭掻けば更に短く／渾べて簪に勝へざらんと欲す」。','三・四句は「花が涙を濺ぐ／花にも涙を濺ぐ」など解釈が分かれる箇所です。','八句の「勝」（堪える）は、唐代は平声（平水韻の下平声 十蒸韻）で、平仄の印は「平」です。現代の中国の規範の読みは shèng（《普通话异读词审音表》1985年で「胜 shèng（统读）」）なので、ピンインは shèng（前の「不」は変調して bú）で示します。台湾では「堪える」の意味を shēng と読みます。'],
  src:[
   {t:'杜甫「春望」解説（ゆみねこの教科書）',u:'https://kyoukasyo.com/wp-content/uploads/spring-view-by-du-fu.pdf',q:'国破山河在／城春草木深／感時花濺涙／恨別鳥驚心／烽火連三月／家書抵万金／白頭掻更短／渾欲不勝簪'},
   {t:'広島県教育委員会 資料（docx）',u:'https://www.pref.hiroshima.lg.jp/uploaded/attachment/524680.docx',q:'国破れて山河在り／城春にして草木深し／時に感じては花にも涙を濺ぎ／別れを恨んでは鳥にも心を驚かす'},
@@ -1355,12 +1357,12 @@ UNITS.push({
 UNITS.push({
  id:'kanjaku', grade:2, group:'中学第2学年（漢詩）', title:'登鸛鵲楼', book:'王之渙（盛唐）', author:'王之渙', kind:'poem', form:'五言絶句', ver:'A',
  intro:'黄河と夕日を見渡し、もっと遠くを見るためにもう一階登る。',
- rhyme:[1,3], rhymeNote:'流 liú［iou］／楼 lóu［ou］（-ou／-iou で響き合う。liú は iou の o が省略されて iu と書きます）',
+ rhyme:[1,3], yunmu:['下平声 十一尤','下平声 十一尤'], rhymeNote:'流 liú［iou］／楼 lóu［ou］（-ou／-iou で響き合う。liú は iou の o が省略されて iu と書きます）',
  sent:[
- { t:'白|はく 日|じつ 依|よ>りて^二 山|やま>に^一 尽|つ>き 、', kaki:'白日山に依りて尽き、', yaku:'太陽は山に寄り添うようにして沈み、', zh:'白日依山尽，', py:'Bái rì yī shān jìn,', pz:'bái:z* rì:z* yī:p shān:p jìn:z' },
- { t:'黄|くわう 河|が 入|い>りて^二 海|うみ>に^一 流|なが>る 。', kaki:'黄河海に入りて流る。', yaku:'黄河は海へと流れ入る。', zh:'黄河入海流。', py:'Huáng Hé rù hǎi liú.', pz:'huáng:p hé:p rù:z* hǎi:z liú:p' },
- { t:'欲|ほつ>して^三 窮|きは>めんと^二 千|せん 里|り>の 目|め>を^一 、', kaki:'千里の目を窮めんと欲して、', yaku:'千里のかなたまで見尽くしたいと思って、', zh:'欲穷千里目，', py:'Yù qióng qiān lǐ mù,', pz:'yù:z* qióng:p qiān:p lǐ:z mù:z*' },
- { t:'更|さら>に 上|のぼ>る 一|いつ 層|そう>の 楼|ろう 。', kaki:'更に上る一層の楼。', yaku:'さらにもう一階、楼を登る。', zh:'更上一层楼。', py:'Gèng shàng yì céng lóu.', pz:'gèng:z shàng:z yī:z* céng:p lóu:p' }
+ { t:'白|はく 日|じつ 依|よ>りて^二 山|やま>に^一 尽|つ>き 、', kaki:'白日山に依りて尽き、', yaku:'太陽は山に寄り添うようにして沈み、', zh:'白日依山尽，', zt:'白日依山盡', py:'Bái rì yī shān jìn,', pz:'bái:z* rì:z* yī:p shān:p jìn:z' },
+ { t:'黄|くわう 河|が 入|い>りて^二 海|うみ>に^一 流|なが>る 。', kaki:'黄河海に入りて流る。', yaku:'黄河は海へと流れ入る。', zh:'黄河入海流。', zt:'黃河入海流', py:'Huáng Hé rù hǎi liú.', pz:'huáng:p hé:p rù:z* hǎi:z liú:p' },
+ { t:'欲|ほつ>して^三 窮|きは>めんと^二 千|せん 里|り>の 目|め>を^一 、', kaki:'千里の目を窮めんと欲して、', yaku:'千里のかなたまで見尽くしたいと思って、', zh:'欲穷千里目，', zt:'欲窮千里目', py:'Yù qióng qiān lǐ mù,', pz:'yù:z* qióng:p qiān:p lǐ:z mù:z*' },
+ { t:'更|さら>に 上|のぼ>る 一|いつ 層|そう>の 楼|ろう 。', kaki:'更に上る一層の楼。', yaku:'さらにもう一階、楼を登る。', zh:'更上一层楼。', zt:'更上一層樓', py:'Gèng shàng yì céng lóu.', pz:'gèng:z shàng:z yì:z* céng:p lóu:p' }
  ],
  gukin:[
   {k:'窮',zh:'穷',py:'qióng',n:'ここは「きわめる（見尽くす）」。現代語の「穷」は「貧しい・行き詰まる」が中心。'},
@@ -1457,7 +1459,7 @@ const SYN_TAGS = {
   ],
   rongo: [
     [['q_ma', '「不是很愉快吗？」は、文末に「吗」をつけた諾否疑問文。ここは答えを求める問いではなく、「喜ばしいではないか」と強く言う反語の使い方です。']],
-    [['you', '「有朋友从远方来」は、「有＋不特定の名詞（朋友）＋動詞句」。「朋有り」は存在を表す「有」の文で、後ろに動詞句が続き、友が来る様子を述べます。'],
+    [['you', '「有朋友从远方来」は、「有＋不特定の名詞（朋友）＋動詞句」。書き下しの「朋遠方より来たる有り」も存在を表す「有」の文で、「友が遠方から来ること」が有る、と述べます。'],
      ['q_ma', '「不是很快乐吗？」も「吗」の諾否疑問文で、反語（楽しいではないか）です。']],
     [['c_rang', '「别人不了解我，我也不生气」は、前節（認められなくても）に対して、「也」で後節（腹を立てない）を続ける形で、譲歩複文「即使……也……」の考え方に近いものです。古典は「知らずして慍みず」と接続語なしで並べます。'],
      ['shi', '「不也是君子吗」は、「是」＋名詞句（君子）の判定の文を反語にしたものです。'],
@@ -1826,9 +1828,18 @@ function msg(t) { const el = $('#toast'); el.textContent = t; el.classList.add('
 const HP_OVR = { 'rongo:0:説': 'yuè' };
 function hpOf(u, si) {   // 記号(「」以外)ごとの拼音の配列。句読点は ''
   const s = u.sent[si], pz = s.pz ? s.pz.split(' ').map(x => x.split(':')[0]) : null; let n = 0;
-  return s.toks.filter(t => !/[「」]/.test(t.c)).map(t => {
+  const arr = s.toks.filter(t => !/[「」]/.test(t.c)).map(t => {
     if (t.punct) return '';
     const p = pz ? pz[n] : (HP_OVR[(s._uid || u.id) + ':' + (s._si != null ? s._si : si) + ':' + t.c] || (KANJI[t.c] || {}).py || ''); n++; return p;
+  });
+  // 「一」「不」は、すぐ後ろの字の声調に合わせて変調したあとの声調で示す（2026-12-11）
+  const cs = s.toks.filter(t => !/[「」]/.test(t.c)).map(t => t.c);
+  return arr.map((p, k) => {
+    const nx = arr[k + 1]; if (!p || !nx) return p;
+    const tn = toneNum(nx);
+    if (cs[k] === '不' && p === 'bù' && tn === 4) return 'bú';
+    if (cs[k] === '一' && p === 'yī') return tn === 4 ? 'yí' : (tn >= 1 && tn <= 3 ? 'yì' : p);
+    return p;
   });
 }
 const toneNum = py => { const m = { 'ā': 1, 'ē': 1, 'ī': 1, 'ō': 1, 'ū': 1, 'ǖ': 1, 'á': 2, 'é': 2, 'í': 2, 'ó': 2, 'ú': 2, 'ǘ': 2, 'ǎ': 3, 'ě': 3, 'ǐ': 3, 'ǒ': 3, 'ǔ': 3, 'ǚ': 3, 'à': 4, 'è': 4, 'ì': 4, 'ò': 4, 'ù': 4, 'ǜ': 4 }; for (const c of py) if (m[c]) return m[c]; return 5; };
@@ -1852,14 +1863,14 @@ function kundokuHTML(s, si) {
   }).join('');
 }
 function hakubunHTML(s, si) {
-  const hp = hpOf(cur(), si); let n = 0;
+  const hp = hpOf(cur(), si); let n = 0, m = 0;
   return s.toks.map((t, i) => {
     if (/[「」]/.test(t.c)) return '';
     const py = hp[n++];
     if (t.punct) return `<span class="pn" ${dt(si, i)}>${esc(t.c)}</span>`;
-    const p = py ? pyParse(py) : null, y = p && YUN[p.yun];
+    const p = py ? pyParse(py) : null, y = p && YUN[p.yun], ft = s.zt ? [...s.zt][m++] || '' : '';
     const yn = p ? (/^-i/.test(p.yun) && y ? '[' + y[0] + ']' : p.yun) : '';
-    return `<span class="cc${S.hen && HENDOKU.includes(t.c) ? ' hen' : ''}" role="button" tabindex="0" data-c="${esc(t.c)}" data-si="${si}" data-ti="${i}" ${dt(si, i)}><span class="hc">${esc(t.c)}</span><span class="hl py1">${esc(py || '')}</span><span class="hl sh1">${p ? esc(p.sheng) : ''}</span><span class="hl yn1">${esc(yn)}</span></span>`;
+    return `<span class="cc${S.hen && HENDOKU.includes(t.c) ? ' hen' : ''}" role="button" tabindex="0" data-c="${esc(t.c)}" data-si="${si}" data-ti="${i}" ${dt(si, i)}><span class="hc">${esc(t.c)}</span><span class="hl py1">${esc(py || '')}</span><span class="hl sh1">${p ? esc(p.sheng) : ''}</span><span class="hl yn1">${esc(yn)}</span>${s.zt ? `<span class="hl ft1${ft === t.c ? ' same' : ''}" lang="zh-Hant">${esc(ft)}</span>` : ''}</span>`;
   }).join('');
 }
 function renderTabs() {
@@ -1912,6 +1923,7 @@ function renderText() {
   const u = cur();
   const row = fn => u.sent.map((s, i) => `<span class="seg" data-i="${i}">${fn(s, i)}</span>`).join('');
   $('#t-h').innerHTML = ttlHTML('h', u) + row(hakubunHTML);
+  $('#hp-ft-l').hidden = u.kind !== 'poem';
   $('#t-k').innerHTML = ttlHTML('k', u) + row(kundokuHTML);
   $('#t-s').innerHTML = ttlHTML('s', u) + row(kakiHTML);
   const en = i => (AL[u.id] || [])[i] ? AL[u.id][i].en : '';
@@ -1929,7 +1941,7 @@ function renderText() {
 // 「有」の文の見方
 const EXIST = {
   'moujun:0': '「有」は返読文字ですが、「山頂が池を有する」のように、通常の【主述目】で捉えられます。この文も「楚人が、盾と矛とを鬻ぐ者を有する」と考えると、主＝楚人・述＝有・目＝鬻盾与矛者。',
-  'rongo:1': '「有朋」も「有」の文（存在を表す）。「有罪・有力」の「有」とつなげて、「朋が有る」と意味から先に考えさせます。'
+  'rongo:1': '「有朋自遠方来」も「有」の文（存在を表す）。「有」が「朋自遠方来（友が遠方から来る）」全体を受けるので、「朋遠方より来たる有り」＝友が遠くから来ることが有る、と読みます。「有罪・有力」の「有」とつなげて、意味から先に考えさせます。'
 };
 
 // ---------- パズル ----------
@@ -1994,10 +2006,28 @@ function pzReveal() {
 
 // ---------- 平仄・古今異義・教員ノート・クイズ ----------
 function rhymeDetail(u) {   // 押韻字の声母・韻母（省略されたつづりを復元して示す）
-  const rows = u.rhyme.map(li => { const s = u.sent[li], hp = hpOf(u, li).filter(Boolean), py = hp[hp.length - 1], toks = s.toks.filter(t => !t.punct), c = toks[toks.length - 1].c, p = pyParse(py); return p ? { c, py, p } : null; }).filter(Boolean);
+  const rows = u.rhyme.map((li, k) => { const s = u.sent[li], hp = hpOf(u, li).filter(Boolean), py = hp[hp.length - 1], toks = s.toks.filter(t => !t.punct), c = toks[toks.length - 1].c, p = pyParse(py); return p ? { c, py, p, ym: (u.yunmu || [])[k] || '' } : null; }).filter(Boolean);
   if (!rows.length) return '';
   const notes = []; rows.forEach(r => omitMsgs(r.p).filter(x => !/子音ではありません/.test(x)).forEach(x => notes.push(`<b>${esc(r.c)} ${esc(r.py)}</b>：${x}`)));
-  return `<div class="rhd"><b class="small">押韻字の子音（声母）と母音（韻母）</b><div class="tw"><table class="ct"><tr><th>字</th><th>ピンイン</th><th>声母</th><th>韻母（省略を復元）</th></tr>${rows.map(r => `<tr><td class="big3">${esc(r.c)}</td><td>${esc(r.py)}</td><td class="small">${shengHTML(r.p)}</td><td class="small">${yunHTML(r.p)}</td></tr>`).join('')}</table></div>${notes.length ? `<p class="small">${[...new Set(notes)].join('<br>')}</p>` : ''}<p class="small muted">押韻とは、句末の字の韻母（母音の部分）が同じか近いことです。ピンインでは、子音のあとの iou・uei・uen は「o・e」が省略されて iu・ui・un と書かれ、j・q・x・y のあとの ü は「¨」が省略されて u と書かれます。</p></div>`;
+  return `<div class="rhd"><b class="small">押韻字の子音（声母）と母音（韻母）</b><div class="tw"><table class="ct"><tr><th>字</th><th>ピンイン</th><th>声母</th><th>韻母（省略を復元）</th><th>韻目（平水韻）</th></tr>${rows.map(r => `<tr><td class="big3">${esc(r.c)}</td><td>${esc(r.py)}</td><td class="small">${shengHTML(r.p)}</td><td class="small">${yunHTML(r.p)}</td><td class="small">${esc(r.ym)}</td></tr>`).join('')}</table></div><p class="small muted">韻目は「平水韻」（唐代の発音にもとづいて漢字の韻を106に分けた、漢詩の押韻の基準）の分類です。同じ韻目の字は、唐代の発音で韻がそろっていました。現代の発音（ピンイン）では、そろわない場合があります。</p>${notes.length ? `<p class="small">${[...new Set(notes)].join('<br>')}</p>` : ''}<p class="small muted">押韻とは、句末の字の韻母（母音の部分）が同じか近いことです。ピンインでは、子音のあとの iou・uei・uen は「o・e」が省略されて iu・ui・un と書かれ、j・q・x・y のあとの ü は「¨」が省略されて u と書かれます。</p></div>`;
+}
+// 入声字の音読み（入声の見分け方：歴史的仮名遣いの音読みがフ・ツ・チ・ク・キで終わる）
+const NISSHO_ON = { '不': 'フ・フツ（例外：よく使う音読み「フ」では見分けられない）', '覚': 'カク', '落': 'ラク', '碧': 'ヘキ', '白': 'ハク', '欲': 'ヨク', '日': 'ジツ・ニチ', '鶴': 'カク', '月': 'ゲツ・ガツ', '国': 'コク', '木': 'ボク・モク', '別': 'ベツ', '入': 'ニフ（現代仮名遣いではニュウ）', '目': 'モク', '一': 'イチ・イツ' };
+function nisshoHTML(u) {
+  const seen = [];
+  u.sent.forEach(s => { const toks = s.toks.filter(t => !t.punct); (s.pz || '').split(' ').forEach((x, j) => { if (x.includes('*') && toks[j] && !seen.includes(toks[j].c)) seen.push(toks[j].c); }); });
+  if (!seen.length) return '';
+  return `<p class="small"><b>この詩の入声字（音読み）</b>：${seen.map(c => `${esc(c)}（${esc(NISSHO_ON[c] || '―')}）`).join('　')}</p>`;
+}
+// 声調の移り変わり（教員向け。2026-12-11に出典で確かめた内容だけを載せる）
+function toneHistHTML() {
+  return `<details class="small"><summary>声調の移り変わり（教員向け）</summary>
+  <div class="tw"><table class="ct"><tr><th>時代</th><th>声調の種類</th></tr>
+  <tr><td>唐代（中古音）</td><td>平声・上声・去声・入声の四声。平声が「平」、上声・去声・入声が「仄」。入声は -p・-t・-k で終わる詰まる音。</td></tr>
+  <tr><td>元代（『中原音韻』1324年）</td><td>平声が陰平・陽平の二つに分かれ、入声はほかの三つの声調に組み入れられた。</td></tr>
+  <tr><td>現代（普通話）</td><td>第一声（陰平）・第二声（陽平）・第三声（上声）・第四声（去声）。もとの入声の字は第一声〜第四声に散らばっている。濁音で始まる上声の字（全濁上声）の多くは第四声になった。</td></tr></table></div>
+  <p>唐代の声調が実際にどのような高さ・上がり下がりだったか（調値）は、はっきり分かっておらず、学者によって説が分かれます。そのため、ここでは調値は示しません。</p>
+  <p class="muted">出典：鳥羽加寿也「上古漢語の声調における地域時代差」『中国研究集刊』65、2019（中古音の四声は調類が四種類で、調値は明確には分からない）／『四庫全書総目提要』「中原音韻」（以平聲分為陰陽，以入聲配隸三聲）／ホノベ・エリック「長恨歌の平仄」（入声字は旧仮名でフ・チ・ツ・ク・キに終わる）／平水韻（106韻）。</p></details>`;
 }
 function renderPingze() {
   const u = cur(), box = $('#pingze');
@@ -2012,7 +2042,7 @@ function renderPingze() {
       return `<button class="pzc ${cl}${rh ? ' rh' : ''}" data-c="${esc(toks[j].c)}" data-si="${li}" aria-label="${esc(toks[j].c)} ${esc(py)} ${cl === 'p' ? '平声' : cl === 'z' ? '仄声' : '平仄両用'}">
         <span class="sym">${sym}</span><span class="ch">${esc(toks[j].c)}</span><span class="py">${esc(py)}</span>${ru ? '<span class="ru" title="入声字">入</span>' : ''}${rh ? '<span class="rhl">韻</span>' : ''}</button>`;
     }).join('') + '</div>' + (SYNV.p ? `<div class="pzk">${poemRules(u, li).map(([id, note]) => `<div class="small">${id ? `<b class="synn">${esc(KOKU_PAT[id].n)}</b>　` : ''}${esc(note)}</div>`).join('')}</div>` : '');
-  }).join('') + `<p class="small muted">押韻：${esc(u.rhymeNote)}</p>` + rhymeDetail(u) + (SYNV.p ? `<div class="syn kk"><b class="synn">国文法（訓読）の句型・句法：近体詩の決まり</b>${poemExtra(u).map(t => `<div class="small">${esc(t)}</div>`).join('')}<details><summary class="small">資料に書かれた近体詩の決まり（引用）</summary>${POEM_RULES.map(([h, q]) => `<div class="small"><b>${esc(h)}</b>：${esc(q)}</div>`).join('')}<div class="small muted">出典：${esc(KOKU_SRC)}</div></details></div>` : '');
+  }).join('') + `<p class="small muted">押韻：${esc(u.rhymeNote)}</p>` + nisshoHTML(u) + rhymeDetail(u) + toneHistHTML() + (SYNV.p ? `<div class="syn kk"><b class="synn">国文法（訓読）の句型・句法：近体詩の決まり</b>${poemExtra(u).map(t => `<div class="small">${esc(t)}</div>`).join('')}<details><summary class="small">資料に書かれた近体詩の決まり（引用）</summary>${POEM_RULES.map(([h, q]) => `<div class="small"><b>${esc(h)}</b>：${esc(q)}</div>`).join('')}<div class="small muted">出典：${esc(KOKU_SRC)}</div></details></div>` : '');
 }
 // 古文側（見出し語）の現代中国語（普通話）のピンイン。1字ずつの辞書的な声調で、文脈に合わせて確認済み
 const KP = { '鬻': 'yù', '誉': 'yù', '吾': 'wú', '子': 'zǐ', '弗': 'fú', '陥': 'xiàn', '矛盾': 'máodùn', '走': 'zǒu', '直': 'zhí', '耳': 'ěr', '五十步笑百步': 'wǔshí bù xiào bǎi bù',
@@ -2021,9 +2051,12 @@ const KP = { '鬻': 'yù', '誉': 'yù', '吾': 'wú', '子': 'zǐ', '弗': 'fú
   '国': 'guó', '城': 'chéng', '感': 'gǎn', '恨': 'hèn', '烽火': 'fēnghuǒ', '家书': 'jiāshū', '白头': 'báitóu', '窮': 'qióng', '目': 'mù', '更': 'gèng', '楼': 'lóu', '更上一层楼': 'gèng shàng yì céng lóu' };
 const SAYK = { '説': '悦' };   // 音声合成が別の読みにならないよう、同じ発音の字に置き換える（説 yuè）
 const kpOf = k => KP[k] || [...k].map(c => (KANJI[c] || {}).py || '').join(' ');
+const KOSEI = {"moujun": [{"w": "自相矛盾", "p": "zìxiāng-máodùn", "lv": "HSK 7-9級", "ja": "自己矛盾", "n": "『韓非子』の「矛盾」の話（どんな盾も突き通す矛と、どんな矛も防ぐ盾を売った楚の人）から。日本語の「矛盾」と同じ。"}, {"w": "矛盾", "p": "máodùn", "lv": "HSK 5級・中検 3級", "ja": "矛盾；（動）矛盾する；（形）（気持ちが）迷っている", "n": "『韓非子』の「矛盾」の話から。「（気持ちが）迷っている」という形容詞の使い方は中国語だけ。"}], "suikou": [{"w": "推敲", "p": "tuīqiāo", "lv": "HSK 7-9級・中検 1級", "ja": "推敲する", "n": "唐の詩人賈島が「僧は推す月下の門」の“推”を“敲”にするか迷い、韓愈に相談した話（『唐詩紀事』）から。日本語の「推敲」と同じ。この話は、二人が知り合った時期と合わないため、伝説とする説もある。"}]};  // 故事成語の現代中国語（参照データ kosei-seigo.json から。2026-12-15）
 function renderGukin() {
   const u = cur();
   $('#gukin').innerHTML = u.gukin.length ? u.gukin.map(g => `<div class="gk"><button class="gkb gka" data-say="${esc(SAYK[g.k] || g.k)}" aria-label="${esc(g.k)}を普通話で読む"><span class="a">${esc(g.k)} 🔊</span><span class="kp">${esc(kpOf(g.k))}</span></button><span class="arrow">→</span><button class="gkb gkc" data-say="${esc(g.zh)}" aria-label="${esc(g.zh)}を普通話で読む"><span class="b" lang="zh-CN">${esc(g.zh)} 🔊</span><span class="p">${esc(g.py)}</span></button><span class="n">${esc(g.n)}</span></div>`).join('') : '<p class="muted">この作品の対照語は準備中です。</p>';
+  const ks = KOSEI[u.id];
+  if (ks) $('#gukin').innerHTML += '<div class="kosei"><h4>現代中国語の成語として</h4>' + ks.map(k => `<div class="gk"><button class="gkb gkc" data-say="${esc(k.w)}" aria-label="${esc(k.w)}を普通話で読む"><span class="b" lang="zh-CN">${esc(k.w)} 🔊</span><span class="p">${esc(k.p)}</span></button><span class="n"><b>${esc(k.ja)}</b>${k.lv ? '（' + esc(k.lv) + '）' : ''}　${esc(k.n)}</span></div>`).join('') + '<p class="muted">出典：上野振宇「HSK・中検 語彙一覧」の「覚え方のコツ」（<a href="https://shinu-easy.github.io/hsk-chuken-vocab/#kotsu" target="_blank" rel="noopener">公開ページ</a>）。級は《HSK考试大纲》（2025年版）と中検の過去問による。</p></div>';
 }
 function renderNotes() {
   const u = cur();
@@ -2148,8 +2181,8 @@ function init() {
   $('#al-on').onchange = e => { S.al = e.target.checked; store.set('kb.al', S.al); if (S.al) { S.view.w = true; S.view.e = true; store.set('kb.view3', S.view); } renderText(); };
   $('#v-num').onchange = e => { S.num = e.target.checked; renderText(); };
   $('#v-hen').onchange = e => { S.hen = e.target.checked; renderText(); };
-  const applyHp = () => { ['#b-h', '#b-z'].forEach(id => { const b = $(id); b.classList.toggle('show-py', S.hp.py); b.classList.toggle('show-sh', S.hp.sh); b.classList.toggle('show-yn', S.hp.yn); }); };
-  [['py', '#hp-py'], ['sh', '#hp-sh'], ['yn', '#hp-yn']].forEach(([k, id]) => { $(id).checked = S.hp[k]; $(id).onchange = e => { S.hp[k] = e.target.checked; store.set('kb.hp', S.hp); applyHp(); }; });
+  const applyHp = () => { ['#b-h', '#b-z'].forEach(id => { const b = $(id); b.classList.toggle('show-py', S.hp.py); b.classList.toggle('show-sh', S.hp.sh); b.classList.toggle('show-yn', S.hp.yn); b.classList.toggle('show-ft', !!S.hp.ft); }); };
+  [['py', '#hp-py'], ['sh', '#hp-sh'], ['yn', '#hp-yn'], ['ft', '#hp-ft']].forEach(([k, id]) => { $(id).checked = S.hp[k]; $(id).onchange = e => { S.hp[k] = e.target.checked; store.set('kb.hp', S.hp); applyHp(); }; });
   applyHp();
   $('#pz-hint').onchange = e => { S.pz.hint = e.target.checked; renderPuzzle(); };
   $('#rd-rate').value = S.rate; $('#rd-rate').onchange = e => { S.rate = +e.target.value; store.set('kb.rate', S.rate); };
