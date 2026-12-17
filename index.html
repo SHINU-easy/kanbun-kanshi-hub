@@ -125,6 +125,7 @@ footer{padding:8px 16px 28px;text-align:center;color:var(--mute);font-size:.8rem
 .sheet.v .py2{writing-mode:horizontal-tb;display:block;margin:.3em 0;max-width:12em;overflow-wrap:anywhere}
 
 .sheet.v .meta{writing-mode:horizontal-tb}
+.sheet .ksq .l p{margin:.2rem 0}.sheet.v .ksq .l{display:inline-block;margin:0 .3em}.sheet.v .ksq .kl{height:auto;block-size:1.8em;inline-size:12.5cm}.sheet.v .ksq .l p{margin:0 .2em}
 @media (max-width:560px){.kpop{max-height:70vh}.zrow .zh{font-size:1.05rem}.topnav{font-size:.8rem;padding:6px 12px}}
 @media print{.topnav,.kpop{display:none!important}body.print-v .sheet{font-size:12pt}body.print-v .sheet .qs{overflow:visible}.say{background:none!important;outline:0;box-shadow:none}}
 @page{margin:12mm}
@@ -433,7 +434,7 @@ mark.pm{background:#fde68a;color:#2a2622;padding:0 3px;border-radius:4px;font-we
  <h2 class="noprint">🖨 ワークシート</h2>
  <div class="shctl noprint">
   <div class="row"><b class="small">印刷する項目：</b>
-   <label class="chk"><input type="checkbox" data-sh="h">白文</label><label class="chk"><input type="checkbox" data-sh="o">読む順番</label><label class="chk"><input type="checkbox" data-sh="r">返り点・助字を書く</label><label class="chk"><input type="checkbox" data-sh="k">書き下しの空欄</label><label class="chk"><input type="checkbox" data-sh="u">漢字の読み仮名</label><label class="chk"><input type="checkbox" data-sh="f">歴史的仮名遣い→現代の読み</label><label class="chk"><input type="checkbox" data-sh="y">現代語訳</label></div>
+   <label class="chk"><input type="checkbox" data-sh="h">白文</label><label class="chk"><input type="checkbox" data-sh="o">読む順番</label><label class="chk"><input type="checkbox" data-sh="r">返り点・助字を書く</label><label class="chk"><input type="checkbox" data-sh="k">書き下しの空欄</label><label class="chk"><input type="checkbox" data-sh="u">漢字の読み仮名</label><label class="chk"><input type="checkbox" data-sh="f">歴史的仮名遣い→現代の読み</label><label class="chk"><input type="checkbox" data-sh="y">現代語訳</label><label class="chk"><input type="checkbox" data-sh="q">鑑賞の問い</label></div>
   <div class="row" style="margin-top:6px"><label class="small">向き<select id="sh-dir"><option value="h">横書き</option><option value="v">縦書き（A4横）</option></select></label>
    
    <label class="chk"><input type="checkbox" id="sh-big">文字を大きく</label><label class="chk"><input type="checkbox" id="sheet-ans">解答付き（教員用）</label><button class="primary" id="print">印刷する</button></div>
@@ -2158,7 +2159,13 @@ function showKanji(c, si, ti, pyo) {
 function closeKanji() { $('#kpop').hidden = true; }
 
 // ---------- ワークシート ----------
-const SH = Object.assign({ items: { h: true, o: true, k: true, y: true, r: false, f: false, u: false }, dir: 'h', scope: 'all', big: false, ans: false }, store.get('kb.sheet', {}));
+const SH = Object.assign({ items: { h: true, o: true, k: true, y: true, r: false, f: false, u: false, q: false }, dir: 'h', scope: 'all', big: false, ans: false }, store.get('kb.sheet', {}));
+function ksQ(u, opt) {
+  const k = (typeof KANSHO !== 'undefined') && KANSHO[u.id];
+  if (!opt.items.q || !k || !k.q) return '';
+  const lines = '<span class="line kl"></span>'.repeat(3);
+  return `<section class="q ksq"><h4>【鑑賞の問い】</h4><p class="l small">答えは一つではありません。本文の字（語）を根拠にして書きましょう。</p>${k.q.map((q, i) => `<div class="l"><p>${'①②③④⑤'[i]}${esc(q)}</p>${opt.ans ? '<p class="a small">（解答例なし：答えは一つではありません。本文の語句を根拠にして考えているかを見ます。）</p>' : lines}</div>`).join('')}</section>`;
+}
 function sheetHTML(opt) {
   const u = cur(), ans = opt.ans, blank = n => `<span class="bl" style="--n:${n || 2}"></span>`, it = opt.items;
   const idx = u.sent.map((_, i) => i);
@@ -2180,7 +2187,7 @@ function sheetHTML(opt) {
       ${it.f ? `<p class="l">${lab()}歴史的仮名遣いの語を、現代の読みで□に書こう<br>${kana.length ? kana.map(p => `<span class="fk">${esc(p.y)} → ${ans ? `<u class="a">${esc(p.s)}</u>` : blank(2) + blank(2)}</span>`).join('　') : '（この文には対象の語がありません）'}</p>` : ''}
       ${it.y ? `<p class="l">${lab()}現代語訳<br>${ans ? `<span class="a">${esc(s.yaku)}</span>` : '<span class="line"></span>'}</p>` : ''}</section>`;
   }).join('');
-  return `<div class="sheet${opt.dir === 'v' ? ' v' : ''}${opt.big ? ' big2' : ''}"><h3>${esc(u.title)}　学習ワークシート${ans ? '（解答付き）' : ''}</h3><p class="meta">${esc(u.book)}${u.book.includes(titleOf(u).hA.replace(/（.*/,'')) ? '' : '　／　作者：' + esc(titleOf(u).hA)}　／　年　組　番　氏名（　　　　　　　　）</p><div class="qs">${rows}</div><p class="cr">© 上野振宇</p></div>`;
+  return `<div class="sheet${opt.dir === 'v' ? ' v' : ''}${opt.big ? ' big2' : ''}"><h3>${esc(u.title)}　学習ワークシート${ans ? '（解答付き）' : ''}</h3><p class="meta">${esc(u.book)}${u.book.includes(titleOf(u).hA.replace(/（.*/,'')) ? '' : '　／　作者：' + esc(titleOf(u).hA)}　／　年　組　番　氏名（　　　　　　　　）</p><div class="qs">${rows}${ksQ(u, opt)}</div><p class="cr">© 上野振宇</p></div>`;
 }
 function renderSheet() { $('#sheet').innerHTML = sheetHTML(SH); document.body.classList.toggle('print-v', SH.dir === 'v'); }
 function initSheetUI() {
