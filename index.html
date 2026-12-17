@@ -316,7 +316,7 @@ mark.pm{background:#fde68a;color:#2a2622;padding:0 3px;border-radius:4px;font-we
 .ppos.pj{color:var(--p)}.ppos.pz{color:var(--z)}.ppos.pe{color:var(--good)}
 .pqc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;background:var(--card)}
 .pqs{margin-bottom:4px}.pqf{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--seg)}.pqf.good{border-left:4px solid var(--good)}.pqf.bad{border-left:4px solid var(--bad)}
-.kosei{margin-top:14px;padding-top:6px;border-top:1px dashed currentColor}.kosei h4{margin:6px 0}</style>
+.kosei{margin-top:14px;padding-top:6px;border-top:1px dashed currentColor}.kosei h4{margin:6px 0}.alg.haslab .alt{margin-top:2.2em}.als .jkb{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}.als .jkl{font-size:13px;text-anchor:middle;fill:currentColor;opacity:.85}</style>
 </head>
 <body>
 <header class="noprint"><h1>🌸 中学漢文・漢詩 クロスリンガル・ハブ</h1></header>
@@ -379,9 +379,9 @@ mark.pm{background:#fde68a;color:#2a2622;padding:0 3px;border-radius:4px;font-we
  <div class="rdbar" id="rdbar"><b class="small">🔊 朗読の設定：</b>
   <button class="mini" id="rd-stop" hidden>■ 止める</button>
   <label class="small">日本語の区切り<select id="rd-grain"><option value="word">ことばごと</option><option value="clause">句点・読点ごと</option><option value="sent">1文ずつ</option></select></label>
-  <label class="small">中国語の区切り<select id="rd-grainz"><option value="word">1字ごと</option><option value="clause">句ごと</option><option value="sent">1文ずつ</option></select></label>
+  <label class="small">中国語の区切り<select id="rd-grainz"><option value="word">1字ごと</option><option value="term">語ごと</option><option value="clause">句ごと</option><option value="sent">1文ずつ</option></select></label>
   <label class="small">速さ<select id="rd-rate"><option value="0.7">ゆっくり</option><option value="1">ふつう</option><option value="1.25">はやい</option></select></label></div>
- <p class="small muted">読んでいる箇所に色がつきます。書き下しは歴史的仮名遣いを現代の発音に直して読みます（曰はく→「いわく」）。</p>
+ <p class="small muted">読んでいる箇所に色がつきます。書き下しの「ことばごと」と白文の「語ごと」は、熟語（白日・千里・五十歩など）をひとまとまりにして読みます。書き下しは歴史的仮名遣いを現代の発音に直して読みます（曰はく→「いわく」）。</p>
  <div class="blk" id="b-h"><span class="lbl">白文</span><button class="spk" id="rd-haku" aria-label="白文を普通話で朗読">🔊</button>
   <span class="hpopt noprint"><label class="chk"><input type="checkbox" id="hp-py">ピンイン（声調つき）</label><label class="chk"><input type="checkbox" id="hp-sh">子音（声母）</label><label class="chk"><input type="checkbox" id="hp-yn">母音（韻母）</label><label class="chk" id="hp-ft-l"><input type="checkbox" id="hp-ft">繁体字（漢詩）</label></span>
   <div class="kb" id="t-h"></div></div>
@@ -861,13 +861,18 @@ if (typeof module !== 'undefined') module.exports = { pyParse, SHENG, YUN };
 // ===== 学習内容データ（指導手順・熟語の構造・活用・品詞など）=====
 
 // ---------- 熟語の構造 ----------
+// 熟語の構成（2026-12-15 校閲用Excelの凡例に統一。光村図書に合わせる方針。分類名は教科書のページで確かめたら合わせ直す）
 const JK_TYPES = {
-  a: { name: '主語＋述語', hint: '「〜が〜する」と読める' },
-  b: { name: '述語＋目的語', hint: '「〜を／〜に／〜より〜する」と読める（ヲ・ニ・ト・ヨリを、ここではすべて目的語として統一）' },
-  c: { name: '修飾語＋被修飾語', hint: '前の字が後ろの字をくわしくする（品詞の組み合わせは c1〜c5）' },
-  d: { name: '述語①＋述語②', hint: '「〜て、〜する」と二つの動作が並ぶ' }
+  p: { name: '並列', hint: '同じ働き・似た意味の字を並べる（山河・草木・風雨・推敲）' },
+  t: { name: '対義', hint: '反対の意味の字を並べる（多少）' },
+  m: { name: '修飾', hint: '上の字が下の字をくわしくする。数量も含む（春眠・白日・千里）' },
+  s: { name: '主述', hint: '上が主語、下が述語（国破・城春・花落）' },
+  v: { name: '動詞＋目的', hint: '下の字が上の動作の対象。「〜を／〜に〜する」と読める（感時・恨別）' },
+  h: { name: '補足', hint: '下の字が上の字の方向・時を補う（夜来）' },
+  n: { name: '否定', hint: '上の字が下の字を打ち消す（不可・不覚）' },
+  o: { name: 'その他', hint: '上のどれにも当てはまらない連語・固有名詞・同じ字の重ねなど（何如・以為・賈島・処処）' }
 };
-const JK_C = { c1: '形容詞＋名詞', c2: '動詞＋名詞', c3: '名詞＋名詞', c4: '副詞＋動詞', c5: '副詞化した動詞＋動詞' };
+const JK_C = {};
 const HENDOKU = ['有', '無', '多', '少', '難', '易', '可', '如', '若', '以', '為', '与', '自', '従', '由', '所', '不', '非', '莫', '勿', '使', '教', '見'];
 
 
@@ -1094,6 +1099,9 @@ const AUXJ = {
   beshi: { k: '「べきだ」「はずだ」「できる」など', j: '義務・当然の「〜べきだ」「〜はずだ」', ex: '見るべし → 見るべきだ' },
   gotoshi: { k: '助動詞「ようだ」（形容動詞型）', j: '「〜のようだ」（様態・比況）', ex: '雪のごとし → 雪のようだ' }
 };
+// 作品ごとの熟語・句の構成を、校閲用Excelの凡例で置き換える（2026-12-15。lab=1 は対応図にラベルを出す語）
+const JK_NEW = {"moujun": [{"w": "楚人", "t": "m", "st": "", "g": "楚の人", "k": "熟語", "lab": 1}, {"w": "其人", "t": "m", "st": "", "g": "其の人", "k": "熟語", "lab": 1}, {"w": "或人", "t": "m", "st": "", "g": "或る人", "k": "熟語", "lab": 1}, {"w": "何如", "t": "o", "st": "連語", "g": "いかん（どうであるか）", "k": "熟語", "lab": 1}], "gojuppo": [{"w": "不可", "t": "n", "st": "", "g": "可ならず（よくない）", "k": "熟語", "lab": 1}, {"w": "五十歩", "t": "m", "st": "数＋量・名詞", "g": "五十の歩", "k": "熟語", "lab": 1}, {"w": "百歩", "t": "m", "st": "数＋量・名詞", "g": "百の歩", "k": "熟語", "lab": 1}, {"w": "何如", "t": "o", "st": "連語", "g": "いかん（どうであるか）", "k": "熟語", "lab": 1}], "tora": [{"w": "百獣", "t": "m", "st": "数＋量・名詞", "g": "百の獣", "k": "熟語", "lab": 1}, {"w": "求百獣", "t": "v", "st": "", "g": "百獣を求む", "k": "句"}, {"w": "食之", "t": "v", "st": "", "g": "之を食らふ", "k": "句"}, {"w": "見之", "t": "v", "st": "", "g": "之を見る", "k": "句"}, {"w": "畏己", "t": "v", "st": "", "g": "己を畏る", "k": "句"}, {"w": "天帝", "t": "m", "st": "", "g": "天の帝（天の神）", "k": "熟語", "lab": 1}, {"w": "以為", "t": "o", "st": "連語", "g": "以て〜と為す（〜と思う）", "k": "熟語", "lab": 1}], "suikou": [{"w": "赴挙", "t": "v", "st": "", "g": "挙（科挙）に赴く", "k": "句"}, {"w": "至京", "t": "v", "st": "", "g": "京に至る", "k": "句"}, {"w": "騎驢", "t": "v", "st": "", "g": "驢に騎る", "k": "句"}, {"w": "賦詩", "t": "v", "st": "", "g": "詩を賦す", "k": "句"}, {"w": "論詩", "t": "v", "st": "", "g": "詩を論ず", "k": "句"}, {"w": "並轡", "t": "v", "st": "", "g": "轡を並ぶ", "k": "句"}, {"w": "敲字", "t": "m", "st": "", "g": "敲の字", "k": "句"}, {"w": "賈島", "t": "o", "st": "固有名詞", "g": "人名（唐の詩人）", "k": "熟語", "lab": 1}, {"w": "月下", "t": "m", "st": "", "g": "月の下", "k": "熟語", "lab": 1}, {"w": "推敲", "t": "p", "st": "", "g": "推すと敲く（言葉を練り直す）", "k": "熟語", "lab": 1}, {"w": "不覚", "t": "n", "st": "", "g": "覚えず（思わず）", "k": "熟語", "lab": 1}, {"w": "大尹", "t": "o", "st": "固有名詞（官名）", "g": "官名（都の長官）", "k": "熟語", "lab": 1}, {"w": "韓愈", "t": "o", "st": "固有名詞", "g": "人名（唐の文人）", "k": "熟語", "lab": 1}], "rongo": [{"w": "時習", "t": "m", "st": "", "g": "時に習ふ", "k": "句"}, {"w": "君子", "t": "m", "st": "", "g": "君の子", "k": "熟語", "lab": 1}, {"w": "遠方", "t": "m", "st": "", "g": "遠き方", "k": "熟語", "lab": 1}, {"w": "不知", "t": "n", "st": "", "g": "知らず", "k": "句"}, {"w": "不慍", "t": "n", "st": "", "g": "慍みず", "k": "句"}], "shungyou": [{"w": "春眠", "t": "m", "st": "", "g": "春に眠る（春の眠り）", "k": "熟語", "lab": 1}, {"w": "啼鳥", "t": "m", "st": "", "g": "啼く鳥", "k": "熟語", "lab": 1}, {"w": "不覚", "t": "n", "st": "", "g": "覚えず", "k": "熟語"}, {"w": "花落", "t": "s", "st": "", "g": "花が落つ", "k": "句", "lab": 1}, {"w": "処処", "t": "o", "st": "重ね（畳語）", "g": "あちらこちら", "k": "熟語", "lab": 1}, {"w": "夜来", "t": "h", "st": "", "g": "ゆうべ（昨夜）から", "k": "熟語", "lab": 1}, {"w": "風雨", "t": "p", "st": "", "g": "風と雨", "k": "熟語", "lab": 1}, {"w": "多少", "t": "t", "st": "", "g": "どれほど（どれほど多く）", "k": "熟語", "lab": 1}], "zekku": [{"w": "今春", "t": "m", "st": "", "g": "今の春", "k": "熟語", "lab": 1}, {"w": "帰年", "t": "m", "st": "", "g": "帰る年", "k": "熟語", "lab": 1}, {"w": "江碧", "t": "s", "st": "", "g": "江が碧し", "k": "句", "lab": 1}, {"w": "山青", "t": "s", "st": "", "g": "山が青し", "k": "句", "lab": 1}, {"w": "何日", "t": "m", "st": "", "g": "いずれの日（いつ）", "k": "熟語", "lab": 1}], "kakkourou": [{"w": "故人", "t": "m", "st": "", "g": "故き人（旧友）", "k": "熟語", "lab": 1}, {"w": "孤帆", "t": "m", "st": "", "g": "孤なる帆", "k": "熟語", "lab": 1}, {"w": "遠影", "t": "m", "st": "", "g": "遠き影", "k": "熟語", "lab": 1}, {"w": "碧空", "t": "m", "st": "", "g": "碧き空", "k": "熟語", "lab": 1}, {"w": "長江", "t": "o", "st": "固有名詞", "g": "長き江", "k": "熟語", "lab": 1}, {"w": "下揚州", "t": "v", "st": "", "g": "揚州に下る", "k": "句"}, {"w": "黄鶴楼", "t": "o", "st": "固有名詞", "g": "建物の名", "k": "熟語", "lab": 1}, {"w": "煙花", "t": "m", "st": "", "g": "かすみの中の花", "k": "熟語", "lab": 1}, {"w": "三月", "t": "m", "st": "数＋量・名詞", "g": "陰暦の三月（春の終わり）", "k": "熟語", "lab": 1}, {"w": "揚州", "t": "o", "st": "固有名詞", "g": "地名", "k": "熟語", "lab": 1}, {"w": "天際", "t": "m", "st": "", "g": "天の果て", "k": "熟語", "lab": 1}], "shunbou": [{"w": "烽火", "t": "m", "st": "", "g": "烽（のろし）の火", "k": "熟語", "lab": 1}, {"w": "家書", "t": "m", "st": "", "g": "家の書", "k": "熟語", "lab": 1}, {"w": "白頭", "t": "m", "st": "", "g": "白き頭", "k": "熟語", "lab": 1}, {"w": "感時", "t": "v", "st": "", "g": "時に感ず", "k": "句", "lab": 1}, {"w": "恨別", "t": "v", "st": "", "g": "別れを恨む", "k": "句", "lab": 1}, {"w": "万金", "t": "m", "st": "数＋量・名詞", "g": "万の金", "k": "熟語", "lab": 1}, {"w": "国破", "t": "s", "st": "", "g": "国が破る（破れる）", "k": "句", "lab": 1}, {"w": "山河", "t": "p", "st": "", "g": "山と河", "k": "熟語", "lab": 1}, {"w": "草木", "t": "p", "st": "", "g": "草と木", "k": "熟語", "lab": 1}, {"w": "三月", "t": "m", "st": "数＋量・名詞", "g": "三か月（長い間）", "k": "熟語", "lab": 1}, {"w": "城春", "t": "s", "st": "", "g": "城（町）に春が来る", "k": "句", "lab": 1}], "kanjaku": [{"w": "白日", "t": "m", "st": "", "g": "白き日", "k": "熟語", "lab": 1}, {"w": "黄河", "t": "o", "st": "固有名詞", "g": "黄なる河", "k": "熟語", "lab": 1}, {"w": "依山", "t": "v", "st": "", "g": "山に依る", "k": "句"}, {"w": "入海", "t": "v", "st": "", "g": "海に入る", "k": "句"}, {"w": "千里", "t": "m", "st": "数＋量・名詞", "g": "千里（はるか遠く）", "k": "熟語", "lab": 1}, {"w": "一層", "t": "m", "st": "数＋量・名詞", "g": "一つの階（ひとつ上の階）", "k": "熟語", "lab": 1}]};
+Object.keys(JK_NEW).forEach(k => { if (UW[k]) UW[k].jk = JK_NEW[k]; });
 if (typeof module !== 'undefined') module.exports = { UW, CJ, V_TYPES, A_TYPES, AUX, FORMS, CL, MOD, AUXJ, AUXSTEM };
 
 // ===== 故事成語・論語（散文）=====
@@ -1757,12 +1765,15 @@ function kakiSegs(si, grain) {
   const s = cur().sent[si], plan = readPlan(s), segs = [];
   let c = null;
   const flush = () => { if (c) { segs.push(c); c = null; } };
-  plan.forEach(p => {
+  const nextTok = j => { for (let k = j + 1; k < plan.length; k++) { if (!plan[k].punct && !plan[k].tail) return s.toks[plan[k].i]; } return null; };
+  plan.forEach((p, j) => {
     const sel = '.kt[data-t="' + si + '-' + p.i + '"]';
     if (!c) c = { text: '', sel: [] };
     c.text += p.say; c.sel.push(sel);
     const t = s.toks[p.i];
-    const breakHere = grain === 'word' ? (!p.punct && !p.tail && (t.o || t.w)) || (p.punct && /[、。]/.test(p.yomi)) : grain === 'clause' ? (p.punct && /[、。]/.test(p.yomi)) : false;
+    const nt = nextTok(j), same = nt && t.wd !== undefined && nt.wd === t.wd;   // 次の字が同じ語（或人・五十歩）なら区切らない
+    const wEnd = !p.punct && !p.tail && nt && t.wd !== undefined && nt.wd !== undefined && !same && !nt.w;   // 次が別の語なら区切る（白日｜山に）。助字（之＝の・自＝より など）は前につける
+    const breakHere = grain === 'word' ? ((!p.punct && !p.tail && (t.o || t.w) && !same) || wEnd || (p.punct && /[、。]/.test(p.yomi))) : grain === 'clause' ? (p.punct && /[、。]/.test(p.yomi)) : false;
     if (breakHere) flush();
   });
   flush();
@@ -1781,7 +1792,8 @@ function hakuSegs(si, grain) {
   items.forEach((x, k) => {
     c.text += x.t.c; c.say += say(x, k); c.sel.push('#t-h [data-t="' + si + '-' + x.i + '"]');
     const end = x.t.punct ? /[、。]/.test(x.t.c) : false;
-    if (grain === 'word' ? !x.t.punct : end) { segs.push(c); c = { text: '', say: '', sel: [] }; }
+    const nx = items[k + 1], tEnd = !x.t.punct && (!nx || nx.t.punct || nx.t.wd === undefined || nx.t.wd !== x.t.wd);   // 語の終わり
+    if (grain === 'word' ? !x.t.punct : grain === 'term' ? tEnd : end) { segs.push(c); c = { text: '', say: '', sel: [] }; }
   });
   if (c.text) segs.push(c);
   return segs.filter(g => g.text.replace(/[、。]/g, '').length);
@@ -1818,6 +1830,10 @@ const S = { u: 0, si: 0, view: Object.assign({ t: true, w: true }, store.get('kb
             al: store.get('kb.al', false), pz: { next: 0, done: [], miss: 0, hint: false }, hp: Object.assign({ py: false, sh: false, yn: false }, store.get('kb.hp', {})) };
 UNITS.sort((a, b) => a.grade - b.grade);
 UNITS.forEach(u => u.sent.forEach(s => { s.toks = parseSentence(s.t); s.ord = readOrder(s.toks); }));
+// 語の区切り（校閲用Excel ①語の区切り。2026-12-11 の校閲の決定 其｜人・以｜為 を反映。2026-12-15）
+const WSEG = {"moujun": {"楚人有鬻盾与矛者": ["楚人", "有", "鬻", "盾", "与", "矛", "者"], "誉之曰吾盾之堅莫能陥也": ["誉", "之", "曰", "吾", "盾", "之", "堅", "莫", "能", "陥", "也"], "又誉其矛曰吾矛之利於物無不陥也": ["又", "誉", "其", "矛", "曰", "吾", "矛", "之", "利", "於", "物", "無", "不", "陥", "也"], "或人曰以子之矛陥子之盾何如": ["或人", "曰", "以", "子", "之", "矛", "陥", "子", "之", "盾", "何如"], "其人弗能応也": ["其", "人", "弗", "能", "応", "也"]}, "gojuppo": {"以五十歩笑百歩則何如": ["以", "五十歩", "笑", "百歩", "則", "何如"], "曰不可": ["曰", "不可"], "直不百歩耳是亦走也": ["直", "不", "百歩", "耳", "是", "亦", "走", "也"]}, "tora": {"虎求百獣而食之得狐": ["虎", "求", "百獣", "而", "食", "之", "得", "狐"], "狐曰天帝使我長百獣今子食我是逆天帝命也": ["狐", "曰", "天帝", "使", "我", "長", "百獣", "今", "子", "食", "我", "是", "逆", "天帝", "命", "也"], "虎以為然故遂与之行": ["虎", "以", "為", "然", "故", "遂", "与", "之", "行"], "獣見之皆走": ["獣", "見", "之", "皆", "走"], "虎不知獣畏己而走也": ["虎", "不", "知", "獣", "畏", "己", "而", "走", "也"], "以為畏狐也": ["以", "為", "畏", "狐", "也"]}, "suikou": {"賈島赴挙至京騎驢賦詩": ["賈島", "赴", "挙", "至", "京", "騎", "驢", "賦", "詩"], "得僧推月下門之句": ["得", "僧", "推", "月下", "門", "之", "句"], "欲改推作敲": ["欲", "改", "推", "作", "敲"], "引手作推敲之勢": ["引", "手", "作", "推敲", "之", "勢"], "不覚衝大尹韓愈": ["不覚", "衝", "大尹", "韓愈"], "愈曰敲字佳矣": ["愈", "曰", "敲", "字", "佳", "矣"], "遂並轡論詩": ["遂", "並", "轡", "論", "詩"]}, "rongo": {"子曰学而時習之不亦説乎": ["子", "曰", "学", "而", "時", "習", "之", "不", "亦", "説", "乎"], "有朋自遠方来不亦楽乎": ["有", "朋", "自", "遠方", "来", "不", "亦", "楽", "乎"], "人不知而不慍不亦君子乎": ["人", "不", "知", "而", "不", "慍", "不", "亦", "君子", "乎"]}, "shungyou": {"春眠不覚暁": ["春眠", "不", "覚", "暁"], "処処聞啼鳥": ["処処", "聞", "啼鳥"], "夜来風雨声": ["夜来", "風雨", "声"], "花落知多少": ["花", "落", "知", "多少"]}, "zekku": {"江碧鳥逾白": ["江", "碧", "鳥", "逾", "白"], "山青花欲然": ["山", "青", "花", "欲", "然"], "今春看又過": ["今春", "看", "又", "過"], "何日是帰年": ["何日", "是", "帰年"]}, "kakkourou": {"故人西辞黄鶴楼": ["故人", "西", "辞", "黄鶴楼"], "煙花三月下揚州": ["煙花", "三月", "下", "揚州"], "孤帆遠影碧空尽": ["孤帆", "遠影", "碧空", "尽"], "唯見長江天際流": ["唯", "見", "長江", "天際", "流"]}, "shunbou": {"国破山河在": ["国", "破", "山河", "在"], "城春草木深": ["城", "春", "草木", "深"], "感時花濺涙": ["感", "時", "花", "濺", "涙"], "恨別鳥驚心": ["恨", "別", "鳥", "驚", "心"], "烽火連三月": ["烽火", "連", "三月"], "家書抵万金": ["家書", "抵", "万金"], "白頭掻更短": ["白頭", "掻", "更", "短"], "渾欲不勝簪": ["渾", "欲", "不", "勝", "簪"]}, "kanjaku": {"白日依山尽": ["白日", "依", "山", "尽"], "黄河入海流": ["黄河", "入", "海", "流"], "欲窮千里目": ["欲", "窮", "千里", "目"], "更上一層楼": ["更", "上", "一層", "楼"]}};
+UNITS.forEach(u => u.sent.forEach(s => { const cs = s.toks.filter(t => !t.punct && !/[「」]/.test(t.c)); const ws = (WSEG[u.id] || {})[cs.map(t => t.c).join('')]; if (!ws) return;
+  let wi = 0, left = ws[0].length; cs.forEach(t => { t.wd = wi; if (--left === 0) { wi++; left = (ws[wi] || '').length; } }); }));
 const cur = () => UNITS[S.u];
 const csent = () => cur().sent[S.si];
 let warned = false;
@@ -1892,7 +1908,8 @@ const CIRC = n => n < 20 ? String.fromCharCode(0x2460 + n) : String(n + 1);
 function alignHTML(u, i, withEn, withTop) {
   const p = alignTri(u, i, withEn); if (!p) return '';
   const box = (x, cls) => x.a < 0 ? `<span class="ab ap ${cls}"><i class="an">&nbsp;</i><b>${esc(x.t)}</b></span>` : `<span class="ab ${cls} c${x.a % 8}" data-a="${x.a}"><i class="an">${CIRC(x.a)}</i><b>${esc(x.t)}</b></span>`;
-  return `<div class="alg seg cur${withEn ? '' : ' noen'}${withTop ? '' : ' not'}" data-i="${i}" role="group" aria-label="${withTop ? '白文・' : ''}現代語訳${withEn ? '・英語訳' : ''}の対応図（同じ番号・同じ色が対応）">${withTop ? `<div class="alr alt" lang="lzh">${p.top.map(x => box(x, 'abt')).join('')}</div>` : ''}<div class="alr alm">${p.mid.map(x => box(x, 'abm')).join('')}</div>${p.bot ? `<div class="alr alb" lang="en">${p.bot.map(x => box(x, 'abe')).join('')}</div>` : ''}<svg class="als" aria-hidden="true"></svg></div>`;
+  const jl = withTop ? ((UW[u.id] || {}).jk || []).filter(x => x.lab).map(x => x.w + '|' + (x.t === 'o' && x.st ? x.st : JK_TYPES[x.t].name) + (x.k === '句' ? '（句）' : '')).join(',') : '';
+  return `<div class="alg seg cur${withEn ? '' : ' noen'}${withTop ? '' : ' not'}${jl ? ' haslab' : ''}" data-i="${i}" data-jl="${esc(jl)}" role="group" aria-label="${withTop ? '白文・' : ''}現代語訳${withEn ? '・英語訳' : ''}の対応図（同じ番号・同じ色が対応）">${withTop ? `<div class="alr alt" lang="lzh">${p.top.map(x => box(x, 'abt')).join('')}</div>` : ''}<div class="alr alm">${p.mid.map(x => box(x, 'abm')).join('')}</div>${p.bot ? `<div class="alr alb" lang="en">${p.bot.map(x => box(x, 'abe')).join('')}</div>` : ''}<svg class="als" aria-hidden="true"></svg></div>`;
 }
 function drawAlign() {
   document.querySelectorAll('#t-y .alg').forEach(g => {
@@ -1904,6 +1921,21 @@ function drawAlign() {
       const n = m.dataset.a, k = (+n) % 8, t = g.querySelector(`.abt[data-a="${n}"]`), b = g.querySelector(`.abe[data-a="${n}"]`);
       if (t) h += seg(t, m, k); if (b) h += seg(m, b, k);
     });
+    // 熟語・2字の句の構成のラベル（白文の上。2026-12-15）
+    const tops = [...g.querySelectorAll('.abt')];
+    if (g.dataset.jl && tops.length) {
+      const cs = []; tops.forEach(t => [...t.querySelector('b').textContent].forEach(c => cs.push(t)));
+      const plain = tops.map(t => t.querySelector('b').textContent).join('');
+      g.dataset.jl.split(',').forEach(item => {
+        const [w, lab] = item.split('|'); let from = 0, at;
+        while ((at = plain.indexOf(w, from)) >= 0) {
+          const bs = cs.slice(at, at + w.length), r1 = bs[0].getBoundingClientRect(), r2 = bs[bs.length - 1].getBoundingClientRect();   // 番号の丸を含む箱の上
+          const x1 = r1.left - gb.left, x2 = r2.right - gb.left, y = r1.top - gb.top - 3;
+          h += `<path d="M${x1 + 1},${y} V${y - 4} H${x2 - 1} V${y}" class="jkb"/><text x="${Math.max((x1 + x2) / 2, lab.length * 7 + 4)}" y="${y - 7}" class="jkl">${esc(lab)}</text>`;
+          from = at + w.length;
+        }
+      });
+    }
     svg.innerHTML = h;
   });
 }
@@ -2257,9 +2289,9 @@ function gJukugo() {
   if (!list.length) return none('この作品には、取り上げる熟語がありません。');
   if (G.jq.unit !== u.id || !G.jq.item) { G.jq.item = pick(list); G.jq.unit = u.id; G.jq.n = G.jq.ok = 0; }
   const it = G.jq.item;
-  return `<p class="small">漢文の字は、熟語と同じように「主語＋述語」「述語＋目的語」「修飾語＋被修飾語」「述語＋述語」の組み合わせで語になります。この作品の中の語で確かめます。</p>
+  return `<p class="small">漢文の字は、熟語と同じように「並列」「対義」「修飾」「主述」「動詞＋目的」「補足」「否定」などの組み合わせで語や句になります。この作品の中の語で確かめます（「句」は熟語ではなく、2字以上の句）。</p>
   <h4>この作品の熟語の構造</h4>
-  <div class="tw"><table class="ct"><tr><th>語</th><th>構造</th><th>書き下し風の意味</th></tr>${list.map(x => `<tr><td class="big3">${esc(x.w)}</td><td>${x.t}．${esc(JK_TYPES[x.t].name)}${x.st ? '<br><span class="small muted">' + esc(JK_C[x.st]) + '</span>' : ''}</td><td>${esc(x.g)}</td></tr>`).join('')}</table></div>
+  <div class="tw"><table class="ct"><tr><th>語</th><th>構造</th><th>書き下し風の意味</th></tr>${list.map(x => `<tr><td class="big3">${esc(x.w)}</td><td>${x.t}．${esc(JK_TYPES[x.t].name)}${x.st || x.k === '句' ? '<br><span class="small muted">' + esc([x.st, x.k === '句' ? '句' : ''].filter(Boolean).join('・')) + '</span>' : ''}</td><td>${esc(x.g)}</td></tr>`).join('')}</table></div>
   <h4>ミニクイズ：この語の構造は？</h4>
   <div class="jq"><span class="big2">${esc(it.w)}</span><div class="qopts">${Object.keys(JK_TYPES).map(k => `<button class="qo" data-act="jq" data-a="${k}">${k}．${JK_TYPES[k].name}</button>`).join('')}</div><div class="fb" id="jq-fb"></div><button class="mini txt" data-act="jq-next">次の語</button> <span class="muted small">［${G.jq.ok}/${G.jq.n}］</span></div>
   <h4>書き下し風に言い直してみよう</h4>
@@ -2469,7 +2501,7 @@ function initGrammar() {
     const fin = (id, ok, html) => { const fb = $(id); fb.className = 'fb ' + (ok ? 'good' : 'bad'); fb.innerHTML = html; document.querySelectorAll(`[data-act="${a}"]`).forEach(x => x.disabled = true); };
     if (a === 'jq') {
       const it = G.jq.item, ok = b.dataset.a === it.t; G.jq.n++; if (ok) G.jq.ok++;
-      fin('#jq-fb', ok, `${ok ? '⭕ 正解！' : '❌ 正解は ' + it.t + '．' + esc(JK_TYPES[it.t].name) + '。'}「${esc(it.w)}」＝${esc(it.g)}${it.st ? '（' + esc(JK_C[it.st]) + '）' : ''}`);
+      fin('#jq-fb', ok, `${ok ? '⭕ 正解！' : '❌ 正解は ' + it.t + '．' + esc(JK_TYPES[it.t].name) + '。'}「${esc(it.w)}」＝${esc(it.g)}${it.st ? '（' + esc(it.st) + '）' : ''}`);
     } else if (a === 'jq-next') { G.jq.item = pick((UW[gUnit().id] || {}).jk || [null]); renderGrammar(); }
     else if (a === 'kk-show') $('#kk-ans').textContent = '＝ ' + b.dataset.g;
     else if (a === 'svo') { const e1 = b.dataset.e, i = +b.dataset.p, L = G.svo[e1] = G.svo[e1] || []; const cyc = ['', '主', '述', '目']; L[i] = cyc[(cyc.indexOf(L[i] || '') + 1) % 4]; G.svoChk[e1] = false; renderGrammar(); }
@@ -2594,7 +2626,7 @@ function vocabHTML() {
   } else {
     let rows = D.jk.filter(x => inU(x) && hit(x.w, x.g));
     count = rows.length;
-    body = `<div class="tw"><table class="ct vt"><tr><th>熟語・語</th><th>構造</th><th>意味・書き下し風</th><th>作品</th></tr>${rows.map(x => `<tr><td class="big3">${esc(x.w)}</td><td class="small">${esc(x.t + '．' + ((JK_TYPES[x.t] || {}).name || ''))}${x.st && typeof JK_C !== 'undefined' ? '<br><span class="muted">' + esc(JK_C[x.st] || '') + '</span>' : ''}</td><td class="small">${esc(x.g)}</td><td class="small"><span class="vb">${esc(uShort(x.unit))}</span></td></tr>`).join('')}</table></div>`;
+    body = `<div class="tw"><table class="ct vt"><tr><th>熟語・語</th><th>構造</th><th>意味・書き下し風</th><th>作品</th></tr>${rows.map(x => `<tr><td class="big3">${esc(x.w)}</td><td class="small">${esc(x.t + '．' + ((JK_TYPES[x.t] || {}).name || ''))}${x.st || x.k === '句' ? '<br><span class="muted">' + esc([x.st, x.k === '句' ? '句' : ''].filter(Boolean).join('・')) + '</span>' : ''}</td><td class="small">${esc(x.g)}</td><td class="small"><span class="vb">${esc(uShort(x.unit))}</span></td></tr>`).join('')}</table></div>`;
   }
   return { body, count };
 }
