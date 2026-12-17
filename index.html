@@ -316,7 +316,7 @@ mark.pm{background:#fde68a;color:#2a2622;padding:0 3px;border-radius:4px;font-we
 .ppos.pj{color:var(--p)}.ppos.pz{color:var(--z)}.ppos.pe{color:var(--good)}
 .pqc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;background:var(--card)}
 .pqs{margin-bottom:4px}.pqf{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--seg)}.pqf.good{border-left:4px solid var(--good)}.pqf.bad{border-left:4px solid var(--bad)}
-.kosei{margin-top:14px;padding-top:6px;border-top:1px dashed currentColor}.kosei h4{margin:6px 0}.alg.haslab .alt{margin-top:2.2em}.als .jkb{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}.als .jkl{font-size:13px;text-anchor:middle;fill:currentColor;opacity:.85}</style>
+.kosei{margin-top:14px;padding-top:6px;border-top:1px dashed currentColor}.kosei h4{margin:6px 0}.alg.haslab .alt{margin-top:2.2em}.als .jkb{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}.als .jkl{font-size:13px;text-anchor:middle;fill:currentColor;opacity:.85}#c-kansho h3{margin:14px 0 6px;font-size:1.02em}.ks-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}.ks-dl dt{font-weight:700;white-space:nowrap}.ks-dl dd{margin:0}.ks-q li{margin:4px 0}.ks-cho{margin:6px 0;padding:10px 14px;border-left:4px solid var(--line);background:var(--card)}</style>
 </head>
 <body>
 <header class="noprint"><h1>🌸 中学漢文・漢詩 クロスリンガル・ハブ</h1></header>
@@ -392,6 +392,11 @@ mark.pm{background:#fde68a;color:#2a2622;padding:0 3px;border-radius:4px;font-we
   <div id="t-y"></div></div>
  <div class="blk" id="b-z"><span class="lbl" id="lbl-z">現代中国語</span><button class="spk" id="rd-yaku" aria-label="現代中国語訳を普通話で朗読">🔊</button>
   <span class="alopt2 noprint"><label class="chk"><input type="checkbox" id="syn-k">国文法（訓読）の句型・句法</label><label class="chk"><input type="checkbox" id="syn-m">現代中国語の文型</label></span><div id="t-z"></div></div>
+</section>
+
+<section class="card noprint" id="c-kansho" aria-label="鑑賞カード" hidden>
+ <h2>🌸 鑑賞カード：作品を味わう</h2>
+ <div id="kansho"></div>
 </section>
 
 <section class="card noprint" id="c-puzzle" aria-label="返り点パズル">
@@ -2187,7 +2192,22 @@ function initSheetUI() {
 }
 
 // ---------- 全体 ----------
-function renderAll() { renderTabs(); renderText(); renderPuzzle(); renderPingze(); renderGukin(); renderNotes(); renderSheet(); renderGrammar(); }
+// ---------- 鑑賞カード（2026-12-17 試作：春暁） ----------
+const KANSHO = {"shungyou": {"about": [["作者", "孟浩然（もうこうねん、689〜740年）。盛唐の詩人で、今の中国・湖北省の襄陽の人。若いころ鹿門山にこもって暮らし、40歳近くになって都の長安で役人になる試験（進士）を受けましたが、合格しませんでした。一生のほとんどを、役人にならずに故郷の近くで過ごしました。自然や田園をうたった詩が多く、同じ時代の王維と並べて「王孟」と呼ばれます。"], ["形", "五言絶句（1句5字・4句）。1・2・4句の終わりの「暁・鳥・少」で韻をふんでいます。"], ["場面", "春の朝、寝床の中で目を覚ました場面です。外から鳥の声が聞こえ、ゆうべの風と雨の音を思い出して、花がどれほど散ったかと思いをめぐらせています。"]], "q": ["作者は、目を覚ましたあと外に出て、散った花を自分の目で見たのでしょうか。詩の中のどの字（語）から、そう考えましたか。", "1・2句（明るい春の朝）と、3・4句（ゆうべの風雨・散った花）とで、作者の気持ちはどのように変わっていますか。", "作者は、散った花を惜しんでいるのでしょうか。それとも、春の朝ののどかさを楽しんでいるのでしょうか。あなたの考えと、その理由を書きましょう。"], "cho": "春の朝って、どうしてこんなに眠いんだろう。目を開けたら、もう鳥たちがあちこちでおしゃべりしている。そういえば、ゆうべは風と雨の音がしていたっけ。庭の花、どのくらい散っちゃったかな……。", "words": ["春眠", "処処", "啼鳥", "夜来", "風雨", "多少"], "src": [{"t": "孟浩然（中國哲學書電子化計劃 data.ctext.org／Wikipedia中国語版の抜粋）", "u": "https://data.ctext.org/entity/203488", "q": "孟浩然(689年 - 740年)……唐代襄州襄陽(今湖北襄陽)人"}, {"t": "China Biographical Database（CBDB）孟浩然", "u": "https://cbdb.fas.harvard.edu/cbdbapi/person.php?id=0093956", "q": "生年 689／卒年 740／襄陽"}, {"t": "澎湃新聞「被李白强势表白，却一生仕途失意……」（2024-11-20）", "u": "https://www.thepaper.cn/newsDetail_forward_29046339", "q": "早年隐居鹿门山，后漫游吴越。他39岁时，西入长安考进士，失意而归。"}]}};
+function renderKansho() {
+  const u = cur(), k = KANSHO[u.id], box = $('#c-kansho');
+  if (!k) { box.hidden = true; $('#kansho').innerHTML = ''; return; }
+  box.hidden = false;
+  const jk = (UW[u.id] || {}).jk || [];
+  const words = k.words.map(w => jk.find(x => x.w === w)).filter(Boolean);
+  $('#kansho').innerHTML =
+    `<h3>① 作品のあらまし</h3><dl class="ks-dl">${k.about.map(a => `<dt>${esc(a[0])}</dt><dd>${esc(a[1])}</dd>`).join('')}</dl>` +
+    `<h3>② ことばに注目</h3><div class="tw"><table class="ct ks-w"><tr><th>語</th><th>熟語の構成</th><th>意味</th></tr>${words.map(x => `<tr><td class="big3">${esc(x.w)}</td><td>${x.t === 'o' && x.st ? esc(x.st) : esc(JK_TYPES[x.t].name) + (x.st ? '（' + esc(x.st) + '）' : '')}${x.k === '句' ? '・句' : ''}</td><td>${esc(x.g)}</td></tr>`).join('')}</table></div>` +
+    `<h3>③ 鑑賞の問い</h3><ol class="ks-q">${k.q.map(q => `<li>${esc(q)}</li>`).join('')}</ol><p class="small muted">答えは一つではありません。本文の字（語）を根拠にして考えましょう。</p>` +
+    `<h3>④ 超訳の例</h3><blockquote class="ks-cho">${esc(k.cho)}</blockquote><p class="small muted">これは、詩を今のことばで自由に言いかえた「一つの読み方の例」です。正解ではありません。あなたなら、どう言いかえますか。</p>` +
+    `<details class="small"><summary>出典（作品のあらまし）</summary><ul>${k.src.map(r => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>：「${esc(r.q)}」</li>`).join('')}</ul><p class="muted">超訳の例と問いは、このアプリのために作ったものです（ほかの資料からの引用ではありません）。</p></details>`;
+}
+function renderAll() { renderTabs(); renderText(); renderKansho(); renderPuzzle(); renderPingze(); renderGukin(); renderNotes(); renderSheet(); renderGrammar(); }
 function setUnit(i) { S.u = i; S.si = 0; store.set('kb.unit', UNITS[i].id); closeKanji(); stopRead(); renderAll(); }
 
 function init() {
