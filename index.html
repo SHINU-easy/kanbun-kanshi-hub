@@ -2149,9 +2149,13 @@ const KP = { '鬻': 'yù', '誉': 'yù', '吾': 'wú', '子': 'zǐ', '弗': 'fú
 const SAYK = { '説': '悦' };   // 音声合成が別の読みにならないよう、同じ発音の字に置き換える（説 yuè）
 const kpOf = k => KP[k] || [...k].map(c => (KANJI[c] || {}).py || '').join(' ');
 const KOSEI = {"moujun": [{"w": "自相矛盾", "p": "zìxiāng-máodùn", "lv": "HSK 7-9級", "ja": "自己矛盾", "n": "『韓非子』の「矛盾」の話（どんな盾も突き通す矛と、どんな矛も防ぐ盾を売った楚の人）から。日本語の「矛盾」と同じ。"}, {"w": "矛盾", "p": "máodùn", "lv": "HSK 5級・中検 3級", "ja": "矛盾；（動）矛盾する；（形）（気持ちが）迷っている", "n": "『韓非子』の「矛盾」の話から。「（気持ちが）迷っている」という形容詞の使い方は中国語だけ。"}], "suikou": [{"w": "推敲", "p": "tuīqiāo", "lv": "HSK 7-9級・中検 1級", "ja": "推敲する", "n": "唐の詩人賈島が「僧は推す月下の門」の“推”を“敲”にするか迷い、韓愈に相談した話（『唐詩紀事』）から。日本語の「推敲」と同じ。この話は、二人が知り合った時期と合わないため、伝説とする説もある。"}]};  // 故事成語の現代中国語（参照データ kosei-seigo.json から。2026-12-15）
+// 「HSK・中検 語彙一覧」に載っている現代中国語の語（語→拼音。拼音は、同じ字で読みが2つ以上ある語だけ）。2026-12-23
+const VL = {"卖": "", "夸": "", "我": "", "你": "", "不": "", "矛盾": "", "跑": "", "只": "zhǐ", "罢了": "", "吃": "", "怕": "", "狐狸": "", "推敲": "", "骑": "", "赴": "", "去": "", "吗": "", "也": "", "朋友": "", "复习": "", "生气": "", "思考": "", "危险": "", "爱好": "", "不如": "", "睡": "", "听": "", "闻": "", "多少": "", "愈": "", "看": "kàn", "回": "", "是": "", "辞": "", "烟花": "", "下": "", "看见": "", "国": "", "城市": "", "感": "", "恨": "", "穷": "", "更": "", "楼": ""};
+const vlURL = w => 'https://shinu-easy.github.io/hsk-chuken-vocab/?w=' + encodeURIComponent(w) + (VL[w] ? '&p=' + encodeURIComponent(VL[w]) : '');
+const vlHTML = zh => { const ws = String(zh).split('／').filter(w => Object.prototype.hasOwnProperty.call(VL, w)); return ws.length ? `　<span class="vll">語彙一覧で級・例文を見る：${ws.map(w => `<a href="${vlURL(w)}" target="_blank" rel="noopener" lang="zh-CN">${esc(w)}</a>`).join('・')}</span>` : ''; };
 function renderGukin() {
   const u = cur();
-  $('#gukin').innerHTML = u.gukin.length ? u.gukin.map(g => `<div class="gk"><button class="gkb gka" data-say="${esc(SAYK[g.k] || g.k)}" aria-label="${esc(g.k)}を普通話で読む"><span class="a">${esc(g.k)} 🔊</span><span class="kp">${esc(kpOf(g.k))}</span></button><span class="arrow">→</span><button class="gkb gkc" data-say="${esc(g.zh)}" aria-label="${esc(g.zh)}を普通話で読む"><span class="b" lang="zh-CN">${esc(g.zh)} 🔊</span><span class="p">${esc(g.py)}</span></button><span class="n">${esc(g.n)}</span></div>`).join('') : '<p class="muted">この作品の対照語は準備中です。</p>';
+  $('#gukin').innerHTML = u.gukin.length ? u.gukin.map(g => `<div class="gk"><button class="gkb gka" data-say="${esc(SAYK[g.k] || g.k)}" aria-label="${esc(g.k)}を普通話で読む"><span class="a">${esc(g.k)} 🔊</span><span class="kp">${esc(kpOf(g.k))}</span></button><span class="arrow">→</span><button class="gkb gkc" data-say="${esc(g.zh)}" aria-label="${esc(g.zh)}を普通話で読む"><span class="b" lang="zh-CN">${esc(g.zh)} 🔊</span><span class="p">${esc(g.py)}</span></button><span class="n">${esc(g.n)}${vlHTML(g.zh)}</span></div>`).join('') : '<p class="muted">この作品の対照語は準備中です。</p>';
   const ks = KOSEI[u.id];
   if (ks) $('#gukin').innerHTML += '<div class="kosei"><h4>現代中国語の成語として</h4>' + ks.map(k => `<div class="gk"><button class="gkb gkc" data-say="${esc(k.w)}" aria-label="${esc(k.w)}を普通話で読む"><span class="b" lang="zh-CN">${esc(k.w)} 🔊</span><span class="p">${esc(k.p)}</span></button><span class="n"><b>${esc(k.ja)}</b>${k.lv ? '（' + esc(k.lv) + '）' : ''}　${esc(k.n)}</span></div>`).join('') + '<p class="muted">出典：上野振宇「HSK・中検 語彙一覧」の「覚え方のコツ」（<a href="https://shinu-easy.github.io/hsk-chuken-vocab/#kotsu" target="_blank" rel="noopener">公開ページ</a>）。級は《HSK考试大纲》（2025年版）と中検の過去問による。</p></div>';
 }
@@ -2281,7 +2285,10 @@ function init() {
   const WARM = '<option disabled>── ウォーミングアップ ──</option><option value="ref">🧭 句法・句型と現代中国語文法（図解）</option><option value="vocab">📖 語彙一覧（全10作品）</option><option value="nc">🇯🇵🇨🇳 日本語と中国語を比べてみよう（日中対照ガイド）</option><option disabled>── 故事成語 ──</option>';
   UNITS.forEach((u, i) => { if (u.group !== g) { if (g) html += '</optgroup>'; html += `<optgroup label="${esc(u.group)}">`; if (!g) html += WARM; g = u.group; } html += `<option value="${i}">${esc(u.title)}（${esc(u.book)}）</option>`; });
   sel.innerHTML = html + '</optgroup>';
-  const last = store.get('kb.unit', null); const li = UNITS.findIndex(u => u.id === last); if (li >= 0) S.u = li; sel.value = (last === 'vocab' || last === 'ref' || last === 'nc') ? last : S.u;
+  let last = store.get('kb.unit', null);
+  // ほかのアプリから作品を指定して開く（例：?u=moujun）
+  const qu = new URLSearchParams(location.search).get('u'); if (UNITS.some(u => u.id === qu)) last = qu;
+  const li = UNITS.findIndex(u => u.id === last); if (li >= 0) S.u = li; sel.value = (last === 'vocab' || last === 'ref' || last === 'nc') ? last : S.u;
   document.querySelectorAll('select.up').forEach(s => { s.innerHTML = UNITS.map((u, i) => `<option value="${i}">${esc(u.title)}（${esc(u.book)}）</option>`).join(''); s.value = S.u; s.onchange = () => { S.u = +s.value; document.querySelectorAll('select.up').forEach(x => x.value = S.u); renderGukin(); renderGrammar(); }; });
   sel.onchange = () => { if (sel.value === 'vocab' || sel.value === 'ref' || sel.value === 'nc') { store.set('kb.unit', sel.value); setMode(sel.value); } else { setMode('unit'); setUnit(+sel.value); } };
   for (const k of ['t', 'h', 'k', 's', 'z']) { const c = $('#v-' + k); c.checked = !!S.view[k]; c.onchange = () => { S.view[k] = c.checked; store.set('kb.view3', S.view); renderText(); }; }
