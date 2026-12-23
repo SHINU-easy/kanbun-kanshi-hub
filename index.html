@@ -169,6 +169,7 @@ footer{padding:8px 16px 28px;text-align:center;color:var(--mute);font-size:.8rem
 .ipa{font-family:"Doulos SIL","Charis SIL","Noto Sans",system-ui,sans-serif;color:var(--acc);font-weight:600;margin:0 .1em}
 .pn-c{display:inline-block;min-width:2.2em;padding:0 .5em;margin-right:.2em;border-radius:6px;background:var(--seg);color:var(--ink);text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
 .omit{margin-top:2px;padding:2px 8px;border-left:3px solid var(--kae);background:var(--kaeb);font-size:.82rem;border-radius:0 6px 6px 0}
+.rha{margin-bottom:12px}.rht{border-collapse:collapse;margin:6px 0}.rht th{font-size:.75rem;font-weight:400;color:var(--mute);padding:2px 8px}.rht td{padding:4px 8px;text-align:center;border-top:1px solid var(--line)}.rht .core{display:inline-block;min-width:2.4em;padding:0 8px;border-radius:8px;background:#f59e0b;color:#222;font-size:1.15rem}.rht tr.off .core{background:none;color:inherit;box-shadow:inset 0 0 0 2px #888}
 .rhd{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
 .ptab td{vertical-align:top}
 
@@ -1375,7 +1376,7 @@ UNITS.push({
 UNITS.push({
  id:'shunbou', grade:3, group:'中学第3学年（律詩・思想）', title:'春望', book:'杜甫（盛唐）', author:'杜甫', kind:'poem', form:'五言律詩', ver:'A',
  intro:'安史の乱で荒れた長安に、変わらず春が来る。国と家族を思う悲しみ。',
- rhyme:[1,3,5,7], yunmu:['下平声 十二侵','下平声 十二侵','下平声 十二侵','下平声 十二侵'], rhymeNote:'深 shēn［en］／心 xīn［in］／金 jīn［in］／簪 zān［an］（現代語ではいずれも鼻音 -n で終わる近い響き。唐代の中古音では同じ侵韻で、語尾が -m の完全な押韻でした）',
+ rhyme:[1,3,5,7], yunmu:['下平声 十二侵','下平声 十二侵','下平声 十二侵','下平声 十二侵'], rhymeNote:'深 shēn［en］／心 xīn［in］／金 jīn［in］／簪 zān［an］（現代語では深・心・金はそろい、簪だけ母音が違います。唐代の中古音では4字とも同じ侵韻で、語尾が -m の押韻でした）',
  sent:[
  { t:'国|くに 破|やぶ>れて 山|さん 河|が 在|あ>り 、', kaki:'国破れて山河在り、', yaku:'国都は破壊されたが、山や河は昔のままである。', zh:'国破山河在，', zt:'國破山河在', py:'Guó pò shānhé zài,', pz:'guó:z* pò:z shān:p hé:p zài:z' },
  { t:'城|しろ 春|はる>にして 草|さう 木|もく 深|ふか>し 。', kaki:'城春にして草木深し。', yaku:'都に春が来て、草木が深く茂っている。', zh:'城春草木深。', zt:'城春草木深', py:'Chéng chūn cǎomù shēn.', pz:'chéng:p chūn:p cǎo:z mù:z* shēn:p' },
@@ -2102,11 +2103,22 @@ function pzReveal() {
 }
 
 // ---------- 平仄・古今異義・教員ノート・クイズ ----------
+// 《中华新韵（十四韵）》の組。[組の名, その組の韻母]
+const XINYUN = [['麻', 'a ia ua'], ['波', 'o e uo'], ['皆', 'ie üe'], ['開', 'ai uai'], ['微', 'ei uei'], ['豪', 'ao iao'], ['尤', 'ou iou'], ['寒', 'an ian uan üan'], ['文', 'en in uen ün'], ['唐', 'ang iang uang'], ['庚', 'eng ing ueng ong iong'], ['斉', 'i er ü'], ['支', '-i(ɿ) -i(ʅ)'], ['姑', 'u']].map(([n, f]) => [n, f.split(' ')]);
+const xinOf = y => XINYUN.findIndex(x => x[1].includes(y));
+function rhymeAlign(rows, u) {   // 句末の字の「そろう部分」を縦にそろえて示す
+  const g = rows.map(r => xinOf(r.p.yun)); if (g.includes(-1)) return '';
+  const cnt = {}; g.forEach(x => cnt[x] = (cnt[x] || 0) + 1); const main = +Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0], out = rows.filter((r, i) => g[i] !== main), inn = rows.filter((r, i) => g[i] === main);
+  const cut = y => { const m = /^(i|u|ü)(?=[aeoê])/.exec(y); return m ? [m[1], y.slice(1)] : ['', y]; };
+  const q = a => a.map(r => `「${esc(r.c)}」`).join('');
+  const verdict = out.length ? `<b>現代の発音では、${q(inn)}はそろいますが、${q(out)}はそろいません。</b>唐代の発音では、${rows.length}字とも同じ韻でした。長い時間の間に発音が変わったためで、詩の決まりを破っているのではありません。` : `<b>現代の発音でも、${rows.length}字の韻がそろっています。</b>`;
+  return `<div class="rha"><b class="small">韻をそろえて見る（現代の発音）</b><table class="rht"><tr><th>字</th><th>子音</th><th>つなぎの母音</th><th>韻をふむ部分</th><th>声調</th></tr>${rows.map((r, i) => { const [mid, core] = cut(r.p.yun); return `<tr class="${g[i] === main ? '' : 'off'}"><td class="big3">${esc(r.c)}</td><td>${r.p.sheng || '―'}</td><td>${mid || '―'}</td><td><b class="core">${core}</b></td><td>${r.p.tone}声</td></tr>`; }).join('')}</table><p class="small">${verdict}</p>${inn.some(r => /^(in|ün|ing)$/.test(r.p.yun)) && new Set(inn.map(r => r.p.yun)).size > 1 ? '<p class="small muted">in・ün は、つづりは違いますが、en の前に i・ü が付いた音にあたり、en と同じ組として韻をふみます（ing と eng も同じ関係です）。</p>' : ''}<p class="small muted">そろうかどうかは、現代の発音による韻の分け方《中华新韵（十四韵）》（中華詩詞学会、2005年）で判断しています。韻母は、省略された母音をもどした形です。</p></div>`;
+}
 function rhymeDetail(u) {   // 押韻字の声母・韻母（省略されたつづりを復元して示す）
   const rows = u.rhyme.map((li, k) => { const s = u.sent[li], hp = hpOf(u, li).filter(Boolean), py = hp[hp.length - 1], toks = s.toks.filter(t => !t.punct), c = toks[toks.length - 1].c, p = pyParse(py); return p ? { c, py, p, ym: (u.yunmu || [])[k] || '' } : null; }).filter(Boolean);
   if (!rows.length) return '';
   const notes = []; rows.forEach(r => omitMsgs(r.p).filter(x => !/子音ではありません/.test(x)).forEach(x => notes.push(`<b>${esc(r.c)} ${esc(r.py)}</b>：${x}`)));
-  return `<div class="rhd"><b class="small">押韻字の子音（声母）と母音（韻母）</b><div class="tw"><table class="ct"><tr><th>字</th><th>ピンイン</th><th>声母</th><th>韻母（省略を復元）</th><th>韻目（平水韻）</th></tr>${rows.map(r => `<tr><td class="big3">${esc(r.c)}</td><td>${esc(r.py)}</td><td class="small">${shengHTML(r.p)}</td><td class="small">${yunHTML(r.p)}</td><td class="small">${esc(r.ym)}</td></tr>`).join('')}</table></div><p class="small muted">韻目は「平水韻」（唐代の発音にもとづいて漢字の韻を106に分けた、漢詩の押韻の基準）の分類です。同じ韻目の字は、唐代の発音で韻がそろっていました。現代の発音（ピンイン）では、そろわない場合があります。</p>${notes.length ? `<p class="small">${[...new Set(notes)].join('<br>')}</p>` : ''}<p class="small muted">押韻とは、句末の字の韻母（母音の部分）が同じか近いことです。ピンインでは、子音のあとの iou・uei・uen は「o・e」が省略されて iu・ui・un と書かれ、j・q・x・y のあとの ü は「¨」が省略されて u と書かれます。</p></div>`;
+  return `<div class="rhd">${rhymeAlign(rows, u)}<b class="small">押韻字の子音（声母）と母音（韻母）</b><div class="tw"><table class="ct"><tr><th>字</th><th>ピンイン</th><th>声母</th><th>韻母（省略を復元）</th><th>韻目（平水韻）</th></tr>${rows.map(r => `<tr><td class="big3">${esc(r.c)}</td><td>${esc(r.py)}</td><td class="small">${shengHTML(r.p)}</td><td class="small">${yunHTML(r.p)}</td><td class="small">${esc(r.ym)}</td></tr>`).join('')}</table></div><p class="small muted">韻目は「平水韻」（唐代の発音にもとづいて漢字の韻を106に分けた、漢詩の押韻の基準）の分類です。同じ韻目の字は、唐代の発音で韻がそろっていました。現代の発音（ピンイン）では、そろわない場合があります。</p>${notes.length ? `<p class="small">${[...new Set(notes)].join('<br>')}</p>` : ''}<p class="small muted">押韻とは、句末の字の韻母（母音の部分）が同じか近いことです。ピンインでは、子音のあとの iou・uei・uen は「o・e」が省略されて iu・ui・un と書かれ、j・q・x・y のあとの ü は「¨」が省略されて u と書かれます。</p></div>`;
 }
 // 入声字の音読み（入声の見分け方：歴史的仮名遣いの音読みがフ・ツ・チ・ク・キで終わる）
 const NISSHO_ON = { '不': 'フ・フツ（例外：よく使う音読み「フ」では見分けられない）', '覚': 'カク', '落': 'ラク', '碧': 'ヘキ', '白': 'ハク', '欲': 'ヨク', '日': 'ジツ・ニチ', '鶴': 'カク', '月': 'ゲツ・ガツ', '国': 'コク', '木': 'ボク・モク', '別': 'ベツ', '入': 'ニフ（現代仮名遣いではニュウ）', '目': 'モク', '一': 'イチ・イツ' };
